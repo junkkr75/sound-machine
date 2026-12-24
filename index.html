@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#0d1329" />
 <link rel="icon" href="data:," />
 <title>Sound Machine</title>
-<meta name="description" content="Create chiptune sound effects for games. Presets, tweak sliders, note editor, WAV and JSON export." />
+<meta name="description" content="Create chiptune sound effects and music for games." />
 <meta property="og:title" content="Sound Machine" />
-<meta property="og:description" content="Create chiptune sound effects for games." />
+<meta property="og:description" content="Create chiptune sound effects and music for games." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://sound-machine-two.vercel.app/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -146,15 +146,13 @@
   /* ---------- panels: one surface, one border, one shadow ---------- */
   .panel{min-width:0;background:var(--surface);border:1px solid var(--line-soft);
     border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
-  .panel h2{margin:0 0 4px;font-family:var(--font-display);font-size:17px;font-weight:800;
+  .panel h2{margin:0 0 14px;font-family:var(--font-display);font-size:17px;font-weight:800;
     display:flex;align-items:center;gap:9px}
   .panel h2::before{content:"";width:10px;height:10px;border-radius:3.5px;flex:none;
     background:var(--accent);box-shadow:0 2px 0 rgba(5,7,20,.35)}
   .area-soundtype h2::before{background:var(--teal)}
   .area-tweak h2::before{background:var(--violet)}
   .area-history h2::before{background:var(--pink)}
-  .panel .sub{margin:0 0 14px;color:var(--ink-2);font-size:13.5px;line-height:1.5}
-  .panel .sub b{color:var(--ink);font-weight:600}
 
   /* ---------- buttons: one control style ---------- */
   .chunky{
@@ -387,8 +385,6 @@
   .seg button:hover{color:var(--ink)}
   .seg button:active{transform:scale(.97)}
   .seg button.on{background:var(--accent);color:var(--accent-ink)}
-  .seg-note{color:var(--ink-2);font-size:13.5px;margin:0 2px 12px;line-height:1.5}
-  .seg-note b{color:var(--ink);font-weight:600}
   .edit-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
   @media (min-width:980px){
     .edit-layout{grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
@@ -402,22 +398,31 @@
   .gridwrap{background:var(--grid-bg);border:1px solid var(--line-soft);border-radius:var(--r);padding:8px}
   #grid{display:block;width:100%;height:360px;border-radius:var(--r-sm);touch-action:none;cursor:crosshair}
   @media (min-width:980px){#grid{height:480px}}
-  .gridhint{display:flex;justify-content:space-between;gap:8px;color:var(--ink-3);
-    font-size:12.5px;padding:10px 2px 0;flex-wrap:wrap}
-  .gridhint b{color:var(--ink-2);font-weight:600}
-  /* effect badge legend, right under the grid it explains */
-  .fxlegend-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--ink-3);margin:14px 2px 7px}
-  .fxlegend{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 10px}
-  @media (min-width:640px){.fxlegend{grid-template-columns:repeat(6,1fr)}}
-  .fxlegend-item{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);
-    font-size:12px;font-weight:600;min-width:0;white-space:nowrap}
-  .fxlegend .fx-ico{width:22px;height:22px}
-  .fxlegend .fx-ico svg{width:15px;height:15px}
 
   /* ---------- export & kept ---------- */
   .exportrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .exportrow .chunky{font-size:15px;min-height:54px}
+  .export-song h2::before{background:var(--pink)}
+  .export-current{display:flex;align-items:center;gap:10px;min-width:0;
+    background:var(--surface-2);border:1px solid var(--line-soft);
+    border-radius:var(--r-sm);padding:10px 13px;margin:0 0 14px}
+  .export-current .cur-label{font-family:var(--font-mono);font-size:10.5px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);flex:none}
+  .export-current .cur-name{font-family:var(--font-display);font-size:19px;font-weight:800;
+    line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .export-sound .cur-name{color:var(--accent)}
+  .export-song .cur-name{color:var(--pink)}
+  .export-status{color:var(--ink-2);font-size:13.5px;line-height:1.5;
+    min-height:20px;margin:12px 2px 0}
+  .export-status b{color:var(--accent);font-weight:600}
+  .export-song .export-status b{color:var(--pink)}
+  .kept-block{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:16px}
+  .kept-block h3{margin:0 0 12px;font-family:var(--font-display);font-size:16px;font-weight:800;
+    display:flex;align-items:center;gap:9px}
+  .kept-block h3::before{content:"";width:10px;height:10px;border-radius:3.5px;flex:none;
+    background:var(--pink);box-shadow:0 2px 0 rgba(5,7,20,.35)}
+  .export-jump{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .export-jump .chunky{min-height:46px;font-size:15px}
   .kept{display:flex;flex-wrap:wrap;gap:8px}
   .kept .empty{color:var(--ink-2);font-size:14px;line-height:1.5}
   .keptchip{display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);box-shadow:0 3px 0 rgba(5,7,20,.35);
@@ -454,8 +459,116 @@
   .statusbar .dot.playing{background:var(--green);animation:dotpulse .5s ease-in-out infinite alternate}
   @keyframes dotpulse{from{transform:scale(.8)}to{transform:scale(1.3)}}
   .statusbar .spacer{flex:1}
-  .statusbar .hints{color:var(--ink-3)}
-  .statusbar .hints b{color:var(--ink-2);font-weight:500}
+
+  /* ---------- music tracker ---------- */
+  .song-presets{grid-template-columns:repeat(3,1fr)}
+  @media (min-width:640px){.song-presets{grid-template-columns:repeat(4,1fr)}}
+  @media (min-width:980px){.song-presets{grid-template-columns:repeat(7,1fr)}}
+  .preset[data-id="happy"]{--c:#42e876;--c2:#65ed92}
+  .preset[data-id="chill"]{--c:#59c7f9;--c2:#8bd8fc}
+  .preset[data-id="boss"]{--c:#ff8e8d;--c2:#ffb3b0}
+  .preset[data-id="menu"]{--c:#ba93ff;--c2:#d5beff}
+  .preset[data-id="win-song"]{--c:#fbc641;--c2:#ffd66e}
+  .preset[data-id="adventure"]{--c:#35d6ba;--c2:#6fe8d2}
+  .preset[data-id="spooky"]{--c:#9d7bff;--c2:#c0a8ff}
+  .preset[data-id="racing"]{--c:#ff7a45;--c2:#ffa273}
+  .preset[data-id="puzzle"]{--c:#b8e356;--c2:#d3f07e}
+  .preset[data-id="space"]{--c:#7d9bff;--c2:#a8bcff}
+  .preset[data-id="victory"]{--c:#ffb03a;--c2:#ffc96e}
+  .preset[data-id="gameover"]{--c:#a8b0d8;--c2:#c6cdea}
+  .preset[data-id="shop"]{--c:#ffa8c5;--c2:#ffc2d6}
+  .preset[data-id="random-song"]{--c:#ffdc51;--c2:#ffea94}
+  .music-head{margin:0 2px 18px}
+  .music-head .field-label{display:block;font-family:var(--font-mono);font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  #songName{width:100%;background:transparent;border:none;border-bottom:3px solid var(--accent);
+    border-image:linear-gradient(90deg,var(--green) 0 25%,var(--sky) 25% 50%,var(--pink) 50% 75%,var(--accent) 75% 100%) 1;
+    color:var(--ink);font:800 30px/1.25 var(--font-display);padding:2px 0 7px}
+  #songName:focus{outline:none}
+  #musicStatus{color:var(--ink-2);font-size:14.5px;min-height:21px;margin-top:8px;line-height:1.45}
+  #musicStatus b{color:var(--accent);font-weight:600}
+  .music-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .song-transport{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .song-transport .chunky{min-height:56px;font-size:16px}
+  #playSongBtn{grid-column:1/-1;font-size:18px;border-radius:var(--r)}
+  #playSongBtn.playing{background:var(--surface-2);border-color:var(--green);color:var(--green)}
+  @media (min-width:640px){.song-transport{grid-template-columns:2fr 1fr 1fr}#playSongBtn{grid-column:auto}}
+  .mode-seg{margin:14px 0 0}
+  .strip-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-3);margin:16px 2px 8px}
+  .strip-label:first-of-type{margin-top:2px}
+  .strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .strip .arrow{color:var(--ink-3);font-weight:800}
+  .pchip{display:inline-flex;align-items:center;gap:2px;background:var(--surface-2);
+    border:1.5px solid var(--line-soft);border-radius:var(--r-sm);padding:3px;
+    box-shadow:0 3px 0 rgba(5,7,20,.35)}
+  .pchip .pmain{min-width:44px;min-height:40px;padding:6px 10px;border-radius:9px;
+    font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--ink-2)}
+  .pchip.sel{border-color:var(--accent)}
+  .pchip.sel .pmain{background:var(--accent);color:var(--accent-ink)}
+  .pchip.playing-now{box-shadow:0 3px 0 rgba(5,7,20,.35),0 0 0 3px var(--green)}
+  .pchip .x{width:28px;height:36px;border-radius:8px;color:var(--ink-3);font-size:15px}
+  .pchip .x:hover{color:#fff;background:var(--danger)}
+  .strip .chunky{min-height:44px;font-size:14px;padding:8px 13px}
+  .channel-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 10px}
+  @media (min-width:640px){.channel-tabs{grid-template-columns:repeat(4,1fr)}}
+  .chtab{--c:#ffcd4f;text-align:left;background:color-mix(in srgb,var(--c) 13%,var(--surface-2));
+    border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line-soft));border-radius:var(--r-sm);
+    padding:9px 10px;box-shadow:0 3px 0 rgba(5,7,20,.35);min-width:0;
+    transition:transform .25s var(--bounce),filter .15s}
+  .chtab:hover{filter:brightness(1.12)}
+  .chtab:active{transform:translateY(2px) scale(.98)}
+  .chtab.on{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));
+    border-color:rgba(255,255,255,.55);color:#171233}
+  .chtab .chname{display:flex;align-items:center;gap:7px;font-family:var(--font-display);
+    font-weight:800;font-size:15px}
+  .chtab .chdot{width:10px;height:10px;border-radius:3.5px;background:var(--c);flex:none;
+    box-shadow:0 2px 0 rgba(5,7,20,.3)}
+  .chtab.on .chdot{background:#171233}
+  .chtab .chhint{display:block;font-size:11.5px;line-height:1.3;margin-top:3px;opacity:.75;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msrow{display:flex;gap:6px;margin-top:8px}
+  .msbtn{flex:1;min-height:34px;border-radius:8px;font-family:var(--font-mono);font-size:12px;
+    font-weight:600;background:rgba(10,14,38,.35);color:inherit;border:1px solid rgba(255,255,255,.14)}
+  .chtab:not(.on) .msbtn{background:var(--surface);color:var(--ink-3)}
+  .msbtn.mute-on{background:var(--coral)!important;color:#3a0a0a!important;border-color:transparent}
+  .msbtn.solo-on{background:var(--yellow)!important;color:#171233!important;border-color:transparent}
+  #musicGrid{display:block;width:100%;height:340px;border-radius:var(--r-sm);touch-action:none;cursor:crosshair}
+  @media (min-width:980px){#musicGrid{height:420px}}
+  .scale-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .scale-row .strip-label{margin:0 2px 0 0}
+  .scale-row select{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
+    border-radius:var(--r-sm);min-height:44px;padding:8px 10px;font-family:var(--font-display);
+    font-weight:800;font-size:15px}
+  .song-history{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .song-history .empty{grid-column:1/-1;color:var(--ink-2);font-size:14px;line-height:1.5}
+  .paste-box{width:100%;min-height:84px;margin-top:10px;background:var(--surface-2);color:var(--ink);
+    border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:10px;
+    font-family:var(--font-mono);font-size:12px;resize:vertical}
+  .paste-box:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+  /* ---------- create with AI (export tab) ---------- */
+  .export-ai{grid-column:1/-1}
+  .export-ai h2::before{background:var(--violet)}
+  .ai-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  @media (min-width:760px){.ai-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .ai-col{min-width:0}
+  .ai-col h3{margin:0 0 10px;font-family:var(--font-display);font-size:16px;font-weight:800;
+    display:flex;align-items:center;gap:9px}
+  .ai-col h3::before{content:"";width:10px;height:10px;border-radius:3.5px;flex:none;
+    background:var(--accent);box-shadow:0 2px 0 rgba(5,7,20,.35)}
+  .ai-col-song h3::before{background:var(--pink)}
+  .ai-col .chunky{width:100%;min-height:52px;font-size:15px}
+  .ai-col .strip-label{display:block;margin:14px 2px 0}
+  .ai-col .paintactions{margin-top:10px}
+  .ai-col .paintactions .chunky{width:auto;flex:1}
+  .ai-skill-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    margin-top:18px;border-top:1px solid var(--line-soft);padding-top:16px}
+  .ai-skill-row .chunky{min-height:52px;font-size:15px;flex:1 1 260px}
+  .ai-status{color:var(--ink-2);font-size:13.5px;line-height:1.5;min-height:20px;margin:12px 2px 0}
+  .ai-status b{color:var(--accent);font-weight:600}
+  .ai-status.error{color:#ffb3b0}
+  .ai-status.error b{color:var(--danger)}
 
   /* ---------- mobile ---------- */
   @media (max-width:700px){
@@ -466,11 +579,50 @@
     .topbar .iconbtn{margin-left:auto}
     .tab .key{display:none}
     .app{padding:16px 12px 4px}
-    #name{font-size:26px}
+    #name,#songName{font-size:26px}
     .panel{padding:16px}
     .statusbar{gap:13px;padding-left:12px;padding-right:12px;font-size:11.5px}
-    .statusbar .hints{display:none}
     .statusbar .hide-mobile{display:none}
+  }
+  /* ---------- tutorial / how to ---------- */
+  .helpbtn{min-height:46px;padding:8px 14px;font-size:14.5px;flex:none}
+  .helpbtn .help-q{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:900;line-height:1}
+  .tutorial-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+    padding:16px;padding-bottom:max(16px, var(--safe-bottom));
+    background:rgba(5,8,22,.74);backdrop-filter:blur(3px)}
+  .tutorial-overlay[hidden]{display:none}
+  .tutorial{width:min(920px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:20px}
+  .tutorial-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .tutorial-head h2{margin:0;font-family:var(--font-display);font-size:24px;font-weight:800;flex:1}
+  .tutorial-head .chunky{min-height:44px}
+  .tutorial .tut-intro{margin:0 0 16px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+  .tut-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  @media (min-width:760px){.tut-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .tut-sec{--c:var(--accent);background:var(--surface-2);border:1px solid var(--line-soft);
+    border-radius:var(--r-sm);padding:14px 16px;min-width:0}
+  .tut-sec.wide{grid-column:1/-1}
+  .tut-sec h3{margin:0 0 8px;font-family:var(--font-display);font-size:16.5px;font-weight:800;
+    display:flex;align-items:center;gap:9px}
+  .tut-sec h3::before{content:"";width:10px;height:10px;border-radius:3.5px;flex:none;
+    background:var(--c);box-shadow:0 2px 0 rgba(5,7,20,.35)}
+  .tut-sec ul{margin:0;padding-left:19px;color:var(--ink-2);font-size:14px;line-height:1.6}
+  .tut-sec li+li{margin-top:3px}
+  .tut-sec b{color:var(--ink);font-weight:600}
+  .tut-sec p{margin:8px 0 0;color:var(--ink-2);font-size:14px;line-height:1.6}
+  .tut-sec code{font-family:var(--font-mono);font-size:12.5px;color:var(--accent)}
+  .tut-sec pre{overflow-x:auto;background:rgba(5,8,22,.55);border-radius:8px;padding:10px;
+    margin:10px 0 0;font-family:var(--font-mono);font-size:11.5px;line-height:1.5;color:#cfe3ff}
+  .tut-sec kbd{font-family:var(--font-mono);font-size:11.5px;color:var(--ink);
+    background:var(--surface-3);border:1px solid var(--line);border-bottom-width:2.5px;
+    border-radius:6px;padding:1px 6px;white-space:nowrap}
+  @media (max-width:700px){
+    .helpbtn{margin-left:auto;padding:8px 10px}
+    .helpbtn .help-label{display:none}
+    .topbar .iconbtn{margin-left:0}
+    .tutorial{padding:16px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important}
@@ -489,9 +641,10 @@
   <nav class="tabs" role="tablist" aria-label="Sound Machine sections">
     <button class="tab" role="tab" id="tab-sfx" data-tab="sfx" aria-selected="true" aria-controls="view-sfx">SFX <span class="key">1</span></button>
     <button class="tab" role="tab" id="tab-edit" data-tab="edit" aria-selected="false" aria-controls="view-edit">Edit notes <span class="key">2</span></button>
-    <button class="tab" role="tab" id="tab-export" data-tab="export" aria-selected="false" aria-controls="view-export">Export <span class="key">3</span></button>
-    <button class="tab soon" disabled aria-disabled="true" title="Music tracker — coming later">Music <span class="soon-badge">SOON</span></button>
+    <button class="tab" role="tab" id="tab-music" data-tab="music" aria-selected="false" aria-controls="view-music">Music <span class="key">3</span></button>
+    <button class="tab" role="tab" id="tab-export" data-tab="export" aria-selected="false" aria-controls="view-export">Export <span class="key">4</span></button>
   </nav>
+  <button id="helpBtn" class="chunky helpbtn" aria-haspopup="dialog" title="How to use Sound Machine"><span class="help-q" aria-hidden="true">?</span><span class="help-label">How to</span></button>
   <button id="undoBtn" class="chunky iconbtn" title="Undo (Ctrl+Z)" aria-label="Undo"></button>
 </header>
 
@@ -509,7 +662,6 @@
     <div class="layout">
       <section class="panel area-presets" aria-label="Presets">
         <h2>Presets</h2>
-        <p class="sub">Every tap is a new variation of that sound. Keep tapping until it feels right.</p>
         <div class="presets" id="presets"></div>
       </section>
 
@@ -527,13 +679,11 @@
 
       <section class="panel area-soundtype" aria-label="Sound type">
         <h2>Sound type</h2>
-        <p class="sub" id="soundTypeSub">Changes the whole sound — same notes, new instrument.</p>
         <div class="waves" id="soundTypes"></div>
       </section>
 
       <section class="panel area-tweak" aria-label="Tweak">
         <h2>Tweak</h2>
-        <p class="sub">Reshape the whole sound. Replays when you release a slider.</p>
         <div class="tweakrow" style="--c:#59c7f9">
           <label for="pitchSlider">Pitch</label>
           <input id="pitchSlider" type="range" min="-12" max="12" step="1" value="0">
@@ -558,7 +708,6 @@
 
       <section class="panel area-history" aria-label="History">
         <h2>History</h2>
-        <p class="sub">Every take is saved here. Tap to hear it again, star to keep it.</p>
         <div class="history" id="historyStrip"></div>
       </section>
     </div>
@@ -568,14 +717,12 @@
   <div class="view" id="view-edit" role="tabpanel" aria-labelledby="tab-edit" hidden>
     <section class="panel" aria-label="Edit notes">
       <h2>Edit notes</h2>
-      <p class="sub">Paint notes by hand for fine detail. Tap a note with a new brush or effect to change it in place, or switch to <b>Erase</b> to remove notes. <b>Edits save automatically</b> — SFX, History and Export use this version.</p>
       <div class="edit-layout">
         <div>
           <div class="seg" role="group" aria-label="Grid steps">
             <button id="steps16Btn" aria-pressed="false">16 steps · bigger</button>
             <button id="steps32Btn" class="on" aria-pressed="true">32 steps · longer</button>
           </div>
-          <p class="seg-note" id="stepsNote"></p>
           <div class="tool-toggle" role="group" aria-label="Note tool">
             <button id="paintToolBtn" class="chunky on" aria-pressed="true" title="Paint notes">Paint</button>
             <button id="eraseToolBtn" class="chunky" aria-pressed="false" title="Erase notes (E)">Erase</button>
@@ -583,12 +730,6 @@
           <div class="gridwrap">
             <canvas id="grid" role="img" aria-label="Note grid. Drag to paint notes. With the Erase tool, tap a note to remove it. A colored badge on a note shows its effect."></canvas>
           </div>
-          <div class="gridhint">
-            <span id="gridHintText"><b>Drag</b> to paint notes · <b>Erase:</b> tap a note to remove it</span>
-            <span>SPACE = play</span>
-          </div>
-          <div class="fxlegend-label" id="fxLegendLabel">Badge on a note = its effect</div>
-          <div class="fxlegend" id="fxLegend" role="list" aria-labelledby="fxLegendLabel"></div>
         </div>
         <div class="edit-tools">
           <div class="toolrow"><span>Brush · painted notes</span><div class="waves" id="waves"></div></div>
@@ -604,12 +745,71 @@
     </section>
   </div>
 
+  <!-- ===== MUSIC TRACKER ===== -->
+  <div class="view" id="view-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+    <header class="music-head">
+      <label class="field-label" for="songName">Song name</label>
+      <input id="songName" value="Happy" maxlength="40" aria-label="Song name" autocomplete="off">
+      <div id="musicStatus" aria-live="polite">Tap a song preset — <b>every tap is a new variation</b>, and it plays right away.</div>
+    </header>
+    <div class="music-layout">
+      <section class="panel" aria-label="Song presets">
+        <h2>Song presets</h2>
+        <div class="presets song-presets" id="songPresets"></div>
+        <div class="song-transport">
+          <button id="playSongBtn" class="chunky green"></button>
+          <button id="keepSongBtn" class="chunky" title="Keep this song"></button>
+          <button id="newSongBtn" class="chunky" title="Start from an empty pattern">Empty song</button>
+        </div>
+        <div class="seg mode-seg" role="group" aria-label="Playback mode">
+          <button id="modeSongBtn" class="on" aria-pressed="true">Play whole song</button>
+          <button id="modePatternBtn" aria-pressed="false">Loop this pattern</button>
+        </div>
+        <div class="tweakrow" style="--c:#42e876">
+          <label for="bpmSlider">Tempo</label>
+          <input id="bpmSlider" type="range" min="60" max="180" step="1" value="132">
+          <output id="bpmOut">132 BPM</output>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Pattern editor">
+        <h2>Pattern editor</h2>
+        <div class="strip-label">Song order</div>
+        <div class="strip" id="songStrip"></div>
+        <div class="strip-label">Patterns</div>
+        <div class="strip" id="patternStrip"></div>
+        <div class="channel-tabs" id="channelTabs" role="group" aria-label="Channels"></div>
+        <div class="tool-toggle" role="group" aria-label="Note tool">
+          <button id="musicPaintBtn" class="chunky on" aria-pressed="true">Paint</button>
+          <button id="musicEraseBtn" class="chunky" aria-pressed="false">Erase</button>
+        </div>
+        <div class="gridwrap">
+          <canvas id="musicGrid" role="img" aria-label="Music note grid for the selected channel. Drag to paint notes; with Erase, tap a note to remove it."></canvas>
+        </div>
+        <div class="scale-row">
+          <span class="strip-label">Scale lock</span>
+          <span class="chips" id="scaleChips"></span>
+          <label class="strip-label" for="rootSelect">Root</label>
+          <select id="rootSelect" aria-label="Root note"></select>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Song history">
+        <h2>Song history</h2>
+        <div class="song-history" id="songHistory"></div>
+        <div class="export-jump">
+          <button id="goExportSongBtn" class="chunky gold">Export song &rarr;</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <!-- ===== EXPORT ===== -->
   <div class="view" id="view-export" role="tabpanel" aria-labelledby="tab-export" hidden>
     <div class="export-layout">
-      <section class="panel" aria-label="Export">
-        <h2>Export</h2>
-        <p class="sub">WAV for any engine. JSON is tiny — games can play it live, no audio file needed.</p>
+      <section class="panel export-sound" aria-label="Export sound">
+        <h2>Export sound</h2>
+        <div class="export-current"><span class="cur-label">Current sound</span><span class="cur-name" id="exportSoundName">Coin</span></div>
         <div class="exportrow">
           <button id="wavBtn" class="chunky gold"></button>
           <button id="jsonBtn" class="chunky"></button>
@@ -617,26 +817,189 @@
           <button id="loadBtn" class="chunky"></button>
           <input id="loadFile" type="file" accept=".json,application/json" hidden>
         </div>
+        <p class="export-status" id="exportSoundStatus" aria-live="polite">Your current sound from the SFX tab.</p>
+        <div class="kept-block">
+          <h3>Kept sounds</h3>
+          <div class="kept" id="kept"></div>
+        </div>
       </section>
 
-      <section class="panel" aria-label="Kept sounds">
-        <h2>Kept sounds</h2>
-        <p class="sub">Starred favorites. Tap to load and hear. Export to save for good.</p>
-        <div class="kept" id="kept"></div>
+      <section class="panel export-song" aria-label="Export song">
+        <h2>Export song</h2>
+        <div class="export-current"><span class="cur-label">Current song</span><span class="cur-name" id="exportSongName">Happy</span></div>
+        <div class="exportrow">
+          <button id="songWavBtn" class="chunky gold"></button>
+          <button id="songJsonBtn" class="chunky"></button>
+          <button id="songCopyBtn" class="chunky"></button>
+          <button id="songLoadBtn" class="chunky"></button>
+          <input id="songLoadFile" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="export-status" id="exportSongStatus" aria-live="polite">Your current song from the Music tab.</p>
+      </section>
+
+      <section class="panel export-ai" aria-label="Create with AI">
+        <h2>Create with AI</h2>
+        <div class="ai-grid">
+          <div class="ai-col ai-col-sound">
+            <h3>Sound</h3>
+            <button id="aiPromptSoundBtn" class="chunky gold"></button>
+            <label class="strip-label" for="pasteSoundJson">Paste sound JSON</label>
+            <textarea id="pasteSoundJson" class="paste-box" placeholder='{"app":"sound-machine","type":"sound", ...}' aria-label="Paste sound JSON"></textarea>
+            <div class="paintactions">
+              <button id="pasteSoundLoadBtn" class="chunky">Load pasted sound</button>
+            </div>
+          </div>
+          <div class="ai-col ai-col-song">
+            <h3>Song</h3>
+            <button id="aiPromptSongBtn" class="chunky gold"></button>
+            <label class="strip-label" for="pasteJson">Paste song JSON</label>
+            <textarea id="pasteJson" class="paste-box" placeholder='{"app":"sound-machine","type":"song", ...}' aria-label="Paste song JSON"></textarea>
+            <div class="paintactions">
+              <button id="pasteLoadBtn" class="chunky">Load pasted song</button>
+            </div>
+          </div>
+        </div>
+        <div class="ai-skill-row">
+          <button id="downloadSkillBtn" class="chunky"></button>
+        </div>
+        <p class="ai-status" id="aiStatus" aria-live="polite">Copy a prompt, let any AI write the JSON, then paste its answer back here.</p>
       </section>
     </div>
   </div>
 
 </main>
 
+<div class="tutorial-overlay" id="tutorialOverlay" hidden>
+  <div class="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="tutorial-head">
+      <h2 id="tutorialTitle">How to</h2>
+      <button id="tutorialCloseBtn" class="chunky" aria-label="Close tutorial">Close &times;</button>
+    </div>
+    <p class="tut-intro">Sound Machine makes game sounds and short music loops. Start from a preset, tweak it, export it. No music theory needed.</p>
+    <div class="tut-grid">
+      <section class="tut-sec" style="--c:#ffcf55">
+        <h3>SFX presets</h3>
+        <ul>
+          <li>Tap a preset like <b>Coin</b> or <b>Jump</b>. <b>Every tap is a new variation</b> of that sound — keep tapping until it feels right.</li>
+          <li><b>Random</b> invents a sound from scratch. <b>Loop</b> repeats playback. <b>Keep</b> saves a favorite.</li>
+          <li>Rename the sound at the top. The name becomes the export file name.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#48d8c6">
+        <h3>Sound type &amp; tweak</h3>
+        <ul>
+          <li><b>Sound type</b> changes the whole sound — same notes, new instrument. Square and Pulse are classic chiptune; Noise is for hits and whooshes.</li>
+          <li><b>Pitch</b> moves it up or down, <b>Speed</b> makes it faster or slower, <b>Wobble</b> bends the pitch, <b>Decay</b> sets how long notes ring.</li>
+          <li>Sliders replay the sound when you release them.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#ff79a6">
+        <h3>History &amp; kept sounds</h3>
+        <ul>
+          <li>Every take lands in <b>History</b>. Tap one to hear it again.</li>
+          <li>Tap the <b>star</b> (or <b>Keep</b>) to keep a favorite. Kept sounds wait in <b>Export &rarr; Export sound</b>.</li>
+          <li><b>Undo</b> (top right) steps back through edits.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#ba93ff">
+        <h3>Edit notes</h3>
+        <ul>
+          <li><b>Paint:</b> drag on the grid. Higher is higher pitch, left to right is time. Tap a note with a new brush or effect to change it in place.</li>
+          <li><b>Erase:</b> tap a note to remove it, or drag across notes to remove several.</li>
+          <li>Pick the <b>brush</b> (wave), <b>volume</b> and <b>effect</b> before painting. A colored badge on a note shows its effect: Slide, Vibrato, Drop, Fade in, Fade out, Arpeggio.</li>
+          <li><b>16 steps</b> gives bigger targets; <b>32 steps</b> is the full length. Playback always plays the whole sound.</li>
+          <li>Edits <b>save automatically</b> — SFX, History and Export use the edited version.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#42e876">
+        <h3>Music presets &amp; Random</h3>
+        <ul>
+          <li>Tap a mood like <b>Happy</b> or <b>Boss</b>. Each preset is a recipe; <b>every tap is a new take</b> in that mood, and it plays right away.</li>
+          <li><b>Random</b> has no recipe — random tempo, scale and chords. Sometimes great, sometimes weird. History saves every take.</li>
+          <li><b>Keep song</b> stars a favorite. <b>Empty song</b> starts from a blank pattern. <b>Tempo</b> sets the speed in BPM.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#59c7f9">
+        <h3>Patterns, channels &amp; scale</h3>
+        <ul>
+          <li>A <b>pattern</b> is a short loop (32 steps). A <b>song</b> is patterns in order, left to right, then it loops.</li>
+          <li>Four <b>channels</b> play together: <b>Lead</b> (the tune), <b>Harmony</b> (chords), <b>Bass</b> (low notes), <b>Drums</b> (kick, snare, hat). Pick a channel, then paint. Faint dots are the other channels.</li>
+          <li><b>M</b> mutes a channel, <b>S</b> solos it. Every 4 columns is 1 beat.</li>
+          <li>Add patterns to the <b>song order</b>, copy or delete them, and choose <b>Play whole song</b> or <b>Loop this pattern</b> while you paint.</li>
+          <li><b>Scale lock</b> keeps notes musical. <b>Pentatonic</b> is the safest. Changing scale or <b>root</b> re-fits existing notes.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#ffcf55">
+        <h3>Export sound</h3>
+        <ul>
+          <li><b>WAV file</b> works in any engine. <b>JSON file</b> is tiny — a game can play it live, no audio file needed.</li>
+          <li><b>Copy JSON</b> puts the sound on your clipboard. <b>Load JSON</b> brings one back.</li>
+          <li>Kept sounds are listed here too — tap one to load and hear it.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#ff79a6">
+        <h3>Export song</h3>
+        <ul>
+          <li><b>WAV loop</b> is one full loop of the song order; it loops seamlessly in a game. <b>JSON file</b> / <b>Copy JSON</b> give the song as data a game or an AI can read and write.</li>
+          <li><b>Load JSON</b> opens a song file you exported before.</li>
+        </ul>
+      </section>
+      <section class="tut-sec" style="--c:#ba93ff">
+        <h3>Create with AI</h3>
+        <ul>
+          <li>In <b>Export &rarr; Create with AI</b>, tap <b>Copy AI prompt (sound)</b> or <b>Copy AI prompt (song)</b> and paste it into any AI chat. Edit the last line to describe what you want.</li>
+          <li>Paste the AI's JSON answer into the matching <b>Paste sound JSON</b> / <b>Paste song JSON</b> box and tap <b>Load</b>. It becomes the current sound or song and lands in History. If something is off, the message says exactly what to fix.</li>
+          <li><b>Download AI skill (.md)</b> saves a skill file you can give to an AI agent so it knows both formats and can create sounds and songs for you in another app.</li>
+        </ul>
+      </section>
+      <section class="tut-sec wide" style="--c:#ffcf55">
+        <h3>Sound JSON format — for AI &amp; games</h3>
+        <p>A sound is up to <code>32</code> steps; each step lasts <code>stepMs</code> milliseconds (35–260). A note is <code>{"p":pitch,"w":wave,"v":volume,"fx":effect}</code> or <code>null</code> for a rest. Pitch <code>p</code> is MIDI 53–84 (60 = middle C), volume <code>v</code> is 1–7, wave <code>w</code> is one of triangle, tilted, saw, square, pulse, organ, noise, phaser, bell, drum, and effect <code>fx</code> is one of none, slide, vibrato, drop, fadein, fadeout, arp. <code>wobble</code> and <code>decay</code> run 0–1 (decay 0.5 is normal).</p>
+        <pre>{
+  "app": "sound-machine", "type": "sound", "version": 1,
+  "name": "Coin pickup", "stepMs": 58, "wobble": 0, "decay": 0.5,
+  "notes": [
+    {"p":76,"w":"square","v":6,"fx":"none"},
+    {"p":76,"w":"square","v":6,"fx":"none"},
+    {"p":84,"w":"square","v":6,"fx":"none"},
+    {"p":84,"w":"square","v":4,"fx":"fadeout"}
+  ]
+}</pre>
+      </section>
+      <section class="tut-sec wide" style="--c:#8bd8fc">
+        <h3>Song JSON format — for AI &amp; games</h3>
+        <p>Each pattern is exactly <code>32</code> steps (2 bars of 16ths; step duration = 60/bpm/4 seconds). Pitch ranges: lead 57–86, harmony 50–79, bass 33–62 (60 = middle C). Drums: <code>"kick"</code>, <code>"snare"</code>, <code>"hat"</code> or <code>null</code>. Keep pitches inside the chosen root + scale and it will sound musical.</p>
+        <pre>{
+  "app": "sound-machine", "type": "song", "version": 1,
+  "name": "My Song", "bpm": 120,
+  "root": "C",            // C, C#, D ... B
+  "scale": "major",       // major | minor | pentatonic | chromatic
+  "order": [0, 1, 0, 1],  // pattern indexes, played in order, looping
+  "patterns": [{
+    "lead":    [72,null,76,null, ...],  // 32 steps, MIDI pitch or null
+    "harmony": [60,null,64,null, ...],
+    "bass":    [48,null,null,null, ...],
+    "drums":   ["kick",null,"hat",null,"snare", ...]
+  }]
+}</pre>
+      </section>
+      <section class="tut-sec wide" style="--c:#ff934d">
+        <h3>Keyboard shortcuts</h3>
+        <ul>
+          <li><kbd>Space</kbd> play / stop &nbsp; <kbd>R</kbd> random sound &nbsp; <kbd>K</kbd> keep &nbsp; <kbd>E</kbd> paint / erase &nbsp; <kbd>1</kbd>–<kbd>4</kbd> tabs &nbsp; <kbd>Ctrl+Z</kbd> undo</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
 <footer class="statusbar" aria-label="Current sound">
   <span class="seg-item"><span class="dot" id="sbDot"></span><span class="v" id="sbState">READY</span></span>
   <span class="seg-item"><span class="k">NAME</span><span class="v accent" id="sbName">Coin</span></span>
-  <span class="seg-item"><span class="k">STEPS</span><span class="v" id="sbSteps">–</span></span>
-  <span class="seg-item hide-mobile"><span class="k">WAVE</span><span class="v" id="sbWave">–</span></span>
+  <span class="seg-item"><span class="k" id="sbStepsK">STEPS</span><span class="v" id="sbSteps">–</span></span>
+  <span class="seg-item hide-mobile"><span class="k" id="sbWaveK">WAVE</span><span class="v" id="sbWave">–</span></span>
   <span class="seg-item"><span class="k">TAKE</span><span class="v" id="sbTake">#1</span></span>
   <span class="spacer"></span>
-  <span class="hints"><b>SPACE</b> play · <b>R</b> random · <b>K</b> keep · <b>1/2/3</b> tabs</span>
 </footer>
 <script>
 /* =====================================================================
@@ -893,7 +1256,7 @@ var SMCore = (function () {
     });
   }
   function serialize(s){
-    return { app:'sound-machine', version:1, name:s.name, stepMs:s.stepMs,
+    return { app:'sound-machine', type:'sound', version:1, name:s.name, stepMs:s.stepMs,
       wobble: Math.round((s.wobble||0)*100)/100,
       decay: Math.round((s.decay==null?0.5:s.decay)*100)/100,
       notes:s.notes.slice(0,usedSteps(s)).map(function(n){
@@ -1088,13 +1451,296 @@ var SMCore = (function () {
     });
   }
 
+  /* ================= MUSIC TRACKER core =================
+     A song is data: { name, bpm, root (pitch class 0=C), scale,
+       order:[patternIndex...], patterns:[pattern...] }
+     A pattern is 32 steps (2 bars of 16ths) x 4 channels:
+       lead/harmony/bass: [pitch|null x32], drums: ['kick'|'snare'|'hat'|null x32]
+     This is exactly the JSON format exported/imported, so an AI (or a
+     game) can generate a song by writing this data. */
+  var SCALES = {
+    major:      { label:'Major',      steps:[0,2,4,5,7,9,11] },
+    minor:      { label:'Minor',      steps:[0,2,3,5,7,8,10] },
+    pentatonic: { label:'Pentatonic', steps:[0,2,4,7,9] },
+    chromatic:  { label:'Chromatic',  steps:[0,1,2,3,4,5,6,7,8,9,10,11] }
+  };
+  var ROOT_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var CHANNELS = [
+    { id:'lead',    label:'Lead',    wave:'square',   vol:6, color:'#ffcd4f', lo:57, hi:86, hint:'The tune you hum' },
+    { id:'harmony', label:'Harmony', wave:'triangle', vol:4, color:'#59c7f9', lo:50, hi:79, hint:'Chords under the tune' },
+    { id:'bass',    label:'Bass',    wave:'saw',      vol:6, color:'#42e876', lo:33, hi:62, hint:'Low notes that drive it' },
+    { id:'drums',   label:'Drums',   wave:'drum',     vol:6, color:'#ff79a6', lo:0,  hi:0,  hint:'Kick, snare & hat' }
+  ];
+  var DRUM_TYPES = ['kick','snare','hat'];
+  function scalePitches(root, scaleId, lo, hi){
+    var steps = (SCALES[scaleId]||SCALES.major).steps, out=[];
+    for (var p=lo;p<=hi;p++) if (steps.indexOf(((p-root)%12+12)%12)>=0) out.push(p);
+    return out;
+  }
+  function snapPitch(root, scaleId, p, lo, hi){
+    var list = scalePitches(root, scaleId, lo, hi), best=list[0], bd=1e9;
+    list.forEach(function(q){ var d=Math.abs(q-p); if(d<bd){bd=d;best=q;} });
+    return best;
+  }
+  function nearMidi(approx, pc){
+    var base = approx - ((approx-pc)%12+12)%12;
+    return (approx-base>6) ? base+12 : base;
+  }
+  function degreePitch(base, scaleId, deg){
+    var steps=(SCALES[scaleId]||SCALES.major).steps, n=steps.length;
+    var oct=Math.floor(deg/n), idx=((deg%n)+n)%n;
+    return base + oct*12 + steps[idx];
+  }
+  function blankPattern(){
+    function row(){ var a=[]; for(var i=0;i<32;i++) a.push(null); return a; }
+    return { lead:row(), harmony:row(), bass:row(), drums:row() };
+  }
+  function cloneSong(s){ return JSON.parse(JSON.stringify(s)); }
+
+  var MOODS = [
+    { id:'happy', label:'Happy', bpm:132, scale:'pentatonic', roots:[0,7,5,2],
+      prog:[0,3,4,3], leadSteps:[0,2,4,6,8,10,12,14], bass:'bounce', harm:'arp', drums:'pop', density:.82 },
+    { id:'chill', label:'Chill', bpm:84, scale:'minor', roots:[9,2,4,7],
+      prog:[0,5,2,6], leadSteps:[0,4,10,14], bass:'sparse', harm:'pad', drums:'chill', density:.7 },
+    { id:'boss', label:'Boss', bpm:152, scale:'minor', roots:[2,4,9,0],
+      prog:[0,0,5,6], leadSteps:[0,2,3,6,8,10,11,14], bass:'driving', harm:'stab', drums:'boss', density:.85 },
+    { id:'menu', label:'Menu', bpm:104, scale:'major', roots:[0,5,7,9],
+      prog:[0,3,4,3], leadSteps:[0,6,10], bass:'sparse', harm:'arp', drums:'menu', density:.75 },
+    { id:'win', label:'Win', bpm:124, scale:'major', roots:[0,7,5],
+      prog:[0,3,4,0], leadSteps:[0,2,4,6,8,12], bass:'bounce', harm:'arp', drums:'win', density:.9 },
+    { id:'adventure', label:'Adventure', bpm:118, scale:'major', roots:[0,5,7,2],
+      prog:[0,4,5,3], leadSteps:[0,2,4,8,10,12], bass:'march', harm:'arp', drums:'march', density:.85 },
+    { id:'spooky', label:'Spooky', bpm:72, scale:'minor', roots:[9,2,4],
+      prog:[0,0,5,6], leadSteps:[0,7,12], bass:'drop', harm:'pad', drums:'spooky', density:.6 },
+    { id:'racing', label:'Racing', bpm:168, scale:'minor', roots:[2,4,9,7],
+      prog:[0,6,5,6], leadSteps:[0,2,4,6,8,10,12,14], bass:'driving', harm:'stab', drums:'racing', density:.9 },
+    { id:'puzzle', label:'Puzzle', bpm:96, scale:'pentatonic', roots:[0,5,7,10],
+      prog:[0,2,3,4], leadSteps:[0,3,6,10,12], bass:'hop', harm:'sparsearp', drums:'puzzle', density:.75 },
+    { id:'space', label:'Space', bpm:80, scale:'pentatonic', roots:[0,7,9,5],
+      prog:[0,3,4,3], leadSteps:[0,6,10], bass:'drop', harm:'sparsearp', drums:'space', density:.65 },
+    { id:'victory', label:'Victory', bpm:138, scale:'major', roots:[0,5,7,10],
+      prog:[0,3,4,0], leadSteps:[0,3,6,8,12], bass:'march', harm:'arp', drums:'fanfare', density:1 },
+    { id:'gameover', label:'Game Over', bpm:76, scale:'minor', roots:[9,2,4,7],
+      prog:[0,5,6,0], leadSteps:[0,4,8,12], bass:'drop', harm:'pad', drums:'down', density:1 },
+    { id:'shop', label:'Shop', bpm:116, scale:'pentatonic', roots:[5,0,7,10],
+      prog:[0,3,4,2], leadSteps:[0,2,6,8,10,14], bass:'walk', harm:'arp', drums:'shop', density:.8 }
+  ];
+
+  function genPattern(mood, root, chords, variant, motif){
+    var pat = blankPattern();
+    var leadBase = nearMidi(60, root), harmBase = nearMidi(53, root), bassBase = nearMidi(40, root);
+    var deg = motif ? motif.startDeg : ri(4,7);
+    var rhythm = motif ? motif.rhythm : null;
+    if (!rhythm){
+      rhythm = [];
+      for (var bar=0;bar<2;bar++) mood.leadSteps.forEach(function(s){
+        if (chance(mood.density) || s===0) rhythm.push(bar*16+s);
+      });
+      if (mood.id==='win') rhythm = [0,2,4,6,8,12,16,18,20,22,24,28];
+      if (mood.id==='victory') rhythm = [0,3,6,8,12,16,19,22,24,28];
+      if (mood.id==='gameover') rhythm = [0,4,8,12,16,20,24,28];
+    }
+    rhythm.forEach(function(step, i){
+      var chord = chords[Math.floor(step/16)];
+      if (mood.id==='win'){
+        deg = [4,5,6,7,9,7,7,9,11,9,7,7][Math.min(i,11)] + (variant&&i>8?0:0);
+      } else if (mood.id==='victory'){ /* fanfare: dotted climb, higher answer */
+        deg = (variant ? [7,9,11,12,11,12,14,12,11,7]
+                       : [7,7,9,11,9,11,12,11,9,7])[Math.min(i,9)];
+        if (i>0 && i<9 && chance(.25)) deg += pick([-2,2]);
+      } else if (mood.id==='gameover'){ /* slow scale walk down to home */
+        deg = (variant ? [7,5,4,3,2,1,0,0]
+                       : [7,6,5,4,3,2,1,0])[Math.min(i,7)];
+        if (i>0 && i<6 && chance(.2)) deg += 1;
+      } else if (step%4===0){
+        var tones=[chord, chord+2, chord+4, chord+SCALES[mood.scale].steps.length];
+        tones.sort(function(a,b){ return Math.abs(a-deg)-Math.abs(b-deg); });
+        deg = chance(.75) ? tones[0] : clamp(deg+pick([-2,-1,1,2]),2,SCALES[mood.scale].steps.length+4);
+      } else {
+        deg = clamp(deg+pick([-2,-1,-1,0,1,1,2]),2,SCALES[mood.scale].steps.length+4);
+      }
+      if (variant && step>=28 && mood.id!=='victory' && mood.id!=='gameover')
+        deg = SCALES[mood.scale].steps.length; /* resolve home at the end */
+      pat.lead[step] = degreePitch(leadBase, mood.scale, deg);
+    });
+    for (var bar2=0;bar2<2;bar2++){
+      var ch = chords[bar2], b0 = bar2*16, s2, tone;
+      /* harmony */
+      if (mood.harm==='arp'){
+        for (s2=0;s2<16;s2+=2){ tone=[0,2,4,2][(s2/2)%4];
+          pat.harmony[b0+s2]=degreePitch(harmBase,mood.scale,ch+tone); }
+      } else if (mood.harm==='pad'){
+        [0,8].forEach(function(s3){ pat.harmony[b0+s3]=degreePitch(harmBase,mood.scale,ch+pick([2,4])); });
+      } else if (mood.harm==='sparsearp'){ /* slow twinkle, falling tones */
+        [[0,4],[6,2],[10,0]].forEach(function(pair){
+          if (pair[0]===0 || chance(.8))
+            pat.harmony[b0+pair[0]]=degreePitch(harmBase,mood.scale,ch+pair[1]); });
+      } else { /* stab */
+        [0,6,8,14].forEach(function(s3){ if(chance(.85)) pat.harmony[b0+s3]=degreePitch(harmBase,mood.scale,ch+pick([0,2,4])); });
+      }
+      /* bass */
+      if (mood.bass==='bounce'){
+        for (s2=0;s2<16;s2+=2) pat.bass[b0+s2]=degreePitch(bassBase,mood.scale,ch+(s2%8===6?4:0));
+      } else if (mood.bass==='driving'){
+        for (s2=0;s2<16;s2++) pat.bass[b0+s2]=degreePitch(bassBase,mood.scale,ch+(s2%8===7?SCALES[mood.scale].steps.length:0));
+      } else if (mood.bass==='march'){ /* root-fifth, on the beats */
+        [[0,0],[4,4],[8,0],[12,4]].forEach(function(pair){
+          pat.bass[b0+pair[0]]=degreePitch(bassBase,mood.scale,ch+pair[1]); });
+      } else if (mood.bass==='walk'){ /* friendly steps up and back */
+        [[0,0],[4,2],[8,4],[12,2]].forEach(function(pair){
+          pat.bass[b0+pair[0]]=degreePitch(bassBase,mood.scale,ch+pair[1]); });
+      } else if (mood.bass==='hop'){ /* syncopated hops */
+        [[0,0],[6,4],[10,2]].forEach(function(pair){
+          pat.bass[b0+pair[0]]=degreePitch(bassBase,mood.scale,ch+pair[1]); });
+        if (chance(.35)) pat.bass[b0+14]=degreePitch(bassBase,mood.scale,ch+4);
+      } else if (mood.bass==='drop'){ /* one deep note, maybe an answer */
+        pat.bass[b0]=degreePitch(bassBase,mood.scale,ch);
+        if (chance(.55) && !(mood.id==='gameover' && variant))
+          pat.bass[b0+12]=degreePitch(bassBase,mood.scale,ch+4);
+      } else {
+        [0,8].forEach(function(s3){ pat.bass[b0+s3]=degreePitch(bassBase,mood.scale,ch); });
+        if (chance(.5)) pat.bass[b0+12]=degreePitch(bassBase,mood.scale,ch+4);
+      }
+      /* drums */
+      function drum(step,type){ if(!pat.drums[b0+step]) pat.drums[b0+step]=type; }
+      if (mood.drums==='pop'||mood.drums==='win'){
+        [0,8].forEach(function(s3){drum(s3,'kick');});
+        [4,12].forEach(function(s3){drum(s3,'snare');});
+        for (s2=2;s2<16;s2+=2) drum(s2,'hat');
+        if (chance(.4)) drum(10,'kick');
+      } else if (mood.drums==='chill'){
+        drum(0,'kick'); drum(8,'snare');
+        [2,6,10,14].forEach(function(s3){ if(chance(.8)) drum(s3,'hat'); });
+        if (chance(.35)) drum(11,'kick');
+      } else if (mood.drums==='boss'){
+        [0,6,8].forEach(function(s3){drum(s3,'kick');});
+        [4,12].forEach(function(s3){drum(s3,'snare');});
+        for (s2=0;s2<16;s2+=2) if(!pat.drums[b0+s2]) drum(s2,'hat');
+        if (chance(.6)) drum(14,'kick');
+      } else if (mood.drums==='march'){
+        [0,8].forEach(function(s3){drum(s3,'kick');});
+        [4,12].forEach(function(s3){drum(s3,'snare');});
+        [2,6,10,14].forEach(function(s3){drum(s3,'hat');});
+        if (chance(.35)) drum(15,'snare');
+      } else if (mood.drums==='spooky'){ /* heartbeat and distant ticks */
+        drum(0,'kick'); if (chance(.5)) drum(3,'kick');
+        if (chance(.6)) drum(11,'hat');
+        if (chance(.45)) drum(12,'snare');
+        if (chance(.4)) drum(15,'hat');
+      } else if (mood.drums==='racing'){ /* four-on-the-floor drive */
+        [4,12].forEach(function(s3){drum(s3,'snare');});
+        [0,4,8,12].forEach(function(s3){drum(s3,'kick');});
+        [2,6,10,14].forEach(function(s3){drum(s3,'hat');});
+        if (chance(.5)) drum(14,'kick');
+      } else if (mood.drums==='puzzle'){ /* light ticks, no push */
+        drum(0,'kick'); if (chance(.6)) drum(8,'kick');
+        [4,12].forEach(function(s3){drum(s3,'hat');});
+        if (chance(.4)) drum(7,'hat');
+        if (chance(.3)) drum(15,'snare');
+      } else if (mood.drums==='space'){ /* half-time float */
+        drum(0,'kick'); drum(8,'snare');
+        if (chance(.7)) drum(6,'hat');
+        if (chance(.7)) drum(14,'hat');
+        if (chance(.3)) drum(11,'kick');
+      } else if (mood.drums==='fanfare'){
+        [0,8,12].forEach(function(s3){drum(s3,'kick');});
+        [4,14].forEach(function(s3){drum(s3,'snare');});
+        [2,6,10].forEach(function(s3){drum(s3,'hat');});
+        if (chance(.5)) drum(15,'snare');
+      } else if (mood.drums==='down'){ /* the beat gives up */
+        drum(0,'kick');
+        if (!variant || bar2===0) drum(8,'snare');
+        if (chance(.35)) drum(12,'hat');
+      } else if (mood.drums==='shop'){ /* bouncy off-beats */
+        drum(0,'kick'); drum(10,'kick');
+        [4,12].forEach(function(s3){drum(s3,'snare');});
+        [2,6,9,14].forEach(function(s3){ if(chance(.85)) drum(s3,'hat'); });
+      } else { /* menu: gentle */
+        drum(0,'kick'); if (chance(.7)) drum(8,'kick');
+        [4,12].forEach(function(s3){ if(chance(.6)) drum(s3,'hat'); });
+        [2,6,10,14].forEach(function(s3){ if(chance(.5)) drum(s3,'hat'); });
+      }
+    }
+    if (mood.id==='win' && variant){ pat.drums[28]='snare'; pat.drums[30]='snare'; pat.drums[31]='kick'; }
+    if (mood.id==='victory' && variant){ pat.drums[28]='kick'; pat.drums[30]='snare'; pat.drums[31]='snare'; }
+    if (mood.id==='gameover' && variant){ /* second half: almost silence */
+      for (var s4=17;s4<32;s4++) pat.drums[s4]=null;
+      pat.drums[16]='kick';
+    }
+    /* fold into each channel's range by octaves (keeps scale) */
+    CHANNELS.slice(0,3).forEach(function(ch){
+      pat[ch.id] = pat[ch.id].map(function(n){
+        if (n===null) return null;
+        while (n>ch.hi) n-=12; while (n<ch.lo) n+=12; return n;
+      });
+    });
+    return { pattern:pat, motif:{ rhythm:rhythm, startDeg:motif?motif.startDeg:deg } };
+  }
+  function genSong(moodId){
+    var mood = MOODS.filter(function(m){return m.id===moodId;})[0];
+    if (!mood){ /* random song: borrow a mood, shuffle its DNA */
+      mood = JSON.parse(JSON.stringify(pick(MOODS)));
+      mood.id='random'; mood.label='Random';
+      mood.bpm = ri(82,156); mood.scale = pick(['major','minor','pentatonic']);
+      mood.prog = pick([[0,3,4,3],[0,5,2,6],[0,4,5,3],[0,0,5,6],[0,2,3,4]]);
+    }
+    var root = pick(mood.roots);
+    var a = genPattern(mood, root, [mood.prog[0],mood.prog[1]], false, null);
+    var b = genPattern(mood, root, [mood.prog[2],mood.prog[3]], true, a.motif);
+    return { name:mood.label, bpm:clamp(mood.bpm+ri(-4,4),60,180), root:root,
+      scale:mood.scale, order:[0,1,0,1], patterns:[a.pattern,b.pattern] };
+  }
+  function serializeSong(s){
+    return { app:'sound-machine', type:'song', version:1, name:s.name, bpm:s.bpm,
+      root:ROOT_NAMES[((s.root%12)+12)%12], scale:s.scale, order:s.order.slice(),
+      patterns:s.patterns.map(function(p){ return {
+        lead:p.lead.slice(), harmony:p.harmony.slice(), bass:p.bass.slice(), drums:p.drums.slice() }; }) };
+  }
+  function deserializeSong(obj){
+    if (!obj || !Array.isArray(obj.patterns) || !obj.patterns.length)
+      throw new Error('Not a Sound Machine song JSON');
+    var root = typeof obj.root==='number' ? ((obj.root%12)+12)%12
+      : Math.max(0, ROOT_NAMES.indexOf(String(obj.root||'C').toUpperCase()));
+    var scale = SCALES[obj.scale] ? obj.scale : 'major';
+    function melodic(row, ch){
+      var out=[]; for (var i=0;i<32;i++){
+        var v = Array.isArray(row)?row[i]:null;
+        out.push(typeof v==='number'&&isFinite(v) ? clamp(Math.round(v),ch.lo,ch.hi) : null);
+      } return out;
+    }
+    var patterns = obj.patterns.slice(0,16).map(function(p){
+      p = p||{};
+      var drums=[]; for (var i=0;i<32;i++){
+        var d = Array.isArray(p.drums)?p.drums[i]:null;
+        drums.push(DRUM_TYPES.indexOf(d)>=0?d:null);
+      }
+      return { lead:melodic(p.lead,CHANNELS[0]), harmony:melodic(p.harmony,CHANNELS[1]),
+        bass:melodic(p.bass,CHANNELS[2]), drums:drums };
+    });
+    var order = (Array.isArray(obj.order)?obj.order:[0])
+      .filter(function(i){ return i>=0 && i<patterns.length; }).slice(0,32);
+    if (!order.length) order=[0];
+    return { name:String(obj.name||'Loaded song').slice(0,40),
+      bpm:clamp(Math.round(+obj.bpm)||120,60,180), root:root, scale:scale,
+      order:order, patterns:patterns };
+  }
+  function validateSong(s){
+    try { var d=deserializeSong(serializeSong(s));
+      return d.patterns.length===s.patterns.length && d.order.length===s.order.length;
+    } catch(e){ return false; }
+  }
+
   return { STEPS:STEPS, PITCH_MIN:PITCH_MIN, PITCH_MAX:PITCH_MAX,
     WAVES:WAVES, FX:FX, PRESETS:PRESETS, randomSound:randomSound,
     note:note, sound:sound, blank:blank, usedSteps:usedSteps, clone:clone,
     swapWave:swapWave, transpose:transpose, dominantWave:dominantWave,
     validate:validate, serialize:serialize, deserialize:deserialize,
     buildNote:buildNote, schedule:schedule, encodeWAV:encodeWAV,
-    renderWAV:renderWAV, midiFreq:midiFreq };
+    renderWAV:renderWAV, midiFreq:midiFreq,
+    SCALES:SCALES, ROOT_NAMES:ROOT_NAMES, CHANNELS:CHANNELS, MOODS:MOODS,
+    DRUM_TYPES:DRUM_TYPES, scalePitches:scalePitches, snapPitch:snapPitch,
+    blankPattern:blankPattern, cloneSong:cloneSong, genSong:genSong,
+    serializeSong:serializeSong, deserializeSong:deserializeSong, validateSong:validateSong };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = SMCore;
 </script>
@@ -1140,7 +1786,17 @@ var ICONS = {
   star: icon('<path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.8l6.1-.7z"/>'),
   pencil: icon('<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/>'),
   eraser: icon('<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>'),
-  chev: icon('<path d="m6 9.5 6 6 6-6"/>')
+  chev: icon('<path d="m6 9.5 6 6 6-6"/>'),
+  compass: icon('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/>'),
+  ghost: icon('<path d="M5 20.5v-8a7 7 0 0 1 14 0v8l-2.3-2.2-2.4 2.2-2.3-2.2-2.3 2.2-2.4-2.2z"/><circle cx="9.5" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11" r="1.3" fill="currentColor" stroke="none"/>'),
+  flag: icon('<path d="M5 21.5V3.5"/><path d="M5 4.5c4-2.2 7 2 14 0v8.5c-7 2-10-2.2-14 0"/><path d="M9.7 4.6v7.6M14.3 5.2v7.6"/>'),
+  puzzle: icon('<path d="M9.8 4.6a2.5 2.5 0 1 1 4.4 0H20v5.2a2.5 2.5 0 1 0 0 4.4V20h-5.8a2.5 2.5 0 1 0-4.4 0H4v-5.8a2.5 2.5 0 1 1 0-4.4V4.6z"/>'),
+  rocket: icon('<path d="M12 2.8c2.9 1.9 4.4 5.3 4.4 8.7L12 15.8l-4.4-4.3c0-3.4 1.5-6.8 4.4-8.7z"/><circle cx="12" cy="9" r="2"/><path d="m7.6 12.8-3.4 4.7 4.2-1M16.4 12.8l3.4 4.7-4.2-1"/><path d="M10.4 18.6c.6 1.6 2.6 1.6 3.2 0"/>'),
+  medal: icon('<circle cx="12" cy="9" r="5.5"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 8.5 11 8.2z"/><path d="m8.5 13.5-2 8 5.5-3 5.5 3-2-8"/>'),
+  skull: icon('<path d="M12 3a7.5 7.5 0 0 1 7.5 7.5c0 3-1.7 5-4 6v3.5h-7V16.5c-2.3-1-4-3-4-6A7.5 7.5 0 0 1 12 3z"/><circle cx="9" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="1.6" fill="currentColor" stroke="none"/><path d="M12 13.5v2M9.5 20v-1.8M12 20v-1.8M14.5 20v-1.8"/>'),
+  shop: icon('<path d="M4.5 9 6 4h12l1.5 5"/><path d="M4.5 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M5.5 11.8V20h13v-8.2"/><path d="M9.5 20v-4.8h5V20"/>'),
+  sparkles: icon('<path d="M11 3.5 12.9 9 18.5 10.9 12.9 12.8 11 18.5 9.1 12.8 3.5 10.9 9.1 9z"/><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/>'),
+  fileText: icon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13.5h6M9 17h6"/>')
 };
 var WAVE_ICON = {
   triangle:'<polyline points="2,14 9,4 16,14 23,4 32,14"/>',
@@ -1224,7 +1880,12 @@ var editNoticePending = false; /* a note edit was saved; confirm it on return to
 var nameEl=$('name'), statusEl=$('status'), gridEl=$('grid');
 var playBtn=$('playBtn'), loopBtn=$('loopBtn'), randomBtn=$('randomBtn');
 
-function setStatus(html){ statusEl.innerHTML = html; }
+function setStatus(html){
+  statusEl.innerHTML = html;
+  var es = $('exportSoundStatus');
+  if (es && typeof currentTab !== 'undefined' && currentTab==='export') es.innerHTML = html;
+  if (typeof syncExportNames === 'function') syncExportNames();
+}
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
@@ -1323,6 +1984,7 @@ function loadSound(s, opts){
   cur = s; pitchOffset = 0; editNoticePending = false; paint.erase = false;
   nameEl.value = s.name;
   adoptPaintWave();
+addSongTake(); syncMusicAll();
   syncAll();
   if (opts.play) startPlay();
 }
@@ -1489,9 +2151,6 @@ function syncSoundType(){
   C.WAVES.forEach(function(w){
     soundTypeBtns[w.id].classList.toggle('on', !!(dom && dom.uniform && dom.wave===w.id));
   });
-  $('soundTypeSub').innerHTML = (dom && !dom.uniform)
-    ? 'This sound mixes types. Tap one to make the whole sound that type.'
-    : 'Changes the whole sound — same notes, new instrument.';
 }
 
 /* ---------- paint tools ---------- */
@@ -1524,18 +2183,6 @@ C.FX.forEach(function(f){
   b.addEventListener('click', function(){ paint.fx=f.id; paint.erase=false; syncPaint(); preview(72); });
   fxEl.appendChild(b); fxBtns[f.id]=b;
 });
-/* legend under the grid: the badges you'll see on notes */
-var fxLegendEl=$('fxLegend');
-C.FX.forEach(function(f){
-  if (f.id==='none') return;
-  var item=document.createElement('span');
-  item.className='fxlegend-item'; item.setAttribute('role','listitem');
-  item.dataset.fx=f.id;
-  item.style.setProperty('--fx', FX_META[f.id].color);
-  item.title=FX_META[f.id].desc;
-  item.innerHTML='<span class="fx-ico" aria-hidden="true">'+FX_ICON[f.id]+'</span><span>'+f.label+'</span>';
-  fxLegendEl.appendChild(item);
-});
 /* Paint / Erase tool toggle above the grid */
 var paintToolBtn=$('paintToolBtn'), eraseToolBtn=$('eraseToolBtn');
 paintToolBtn.innerHTML = ICONS.pencil+'<span>Paint</span>';
@@ -1553,9 +2200,6 @@ function syncPaint(){
   paintToolBtn.setAttribute('aria-pressed', String(!paint.erase));
   eraseToolBtn.classList.toggle('on', paint.erase);
   eraseToolBtn.setAttribute('aria-pressed', String(paint.erase));
-  $('gridHintText').innerHTML = paint.erase
-    ? '<b>Erase:</b> tap a note to remove it · drag to remove more'
-    : '<b>Drag</b> to paint notes · <b>Erase:</b> tap a note to remove it';
   C.WAVES.forEach(function(w){ waveBtns[w.id].classList.toggle('on', paint.wave===w.id); });
   volBtns.forEach(function(b,i){ b.classList.toggle('on', paint.vol===i+1); });
   C.FX.forEach(function(f){
@@ -1597,11 +2241,6 @@ function syncTweak(){
   $('decayOut').textContent = fmtDecay(dec);
   var used = C.usedSteps(cur);
   $('lenInfo').textContent = used ? used+' steps · '+(used*cur.stepMs/1000).toFixed(2)+' s' : 'empty';
-  $('stepsNote').innerHTML = viewSteps===16
-    ? (used>16
-        ? 'Showing the first 16 of <b>'+used+' steps</b> — playback still plays all of it. Switch to 32 to edit the rest.'
-        : 'Bigger targets for quick sounds. Try both and keep the one that feels easier.')
-    : 'The full grid, for longer sounds.';
 }
 function tweakGuard(){
   if (C.usedSteps(cur)) return true;
@@ -1763,12 +2402,14 @@ $('loadFile').addEventListener('change', function(e){
   var file=e.target.files[0]; e.target.value='';
   if (!file) return;
   file.text().then(function(text){
-    var s=C.deserialize(JSON.parse(text));
+    var obj=parseJsonLoose(text), err=validateSoundJson(obj);
+    if (err) throw new Error(err);
+    var s=C.deserialize(obj);
     pushHistory(); activePreset=null;
     loadSound(s,{play:true}); addTake();
     setStatus('Loaded <b>'+esc(s.name)+'</b> from JSON.');
-  }).catch(function(){
-    setStatus('That file is not a Sound Machine JSON.');
+  }).catch(function(e){
+    setStatus(e && e.message ? esc(e.message) : 'That file is not a Sound Machine JSON.');
   });
 });
 nameEl.addEventListener('input', function(){ cur.name = nameEl.value; updateStatusBar(); });
@@ -2066,6 +2707,16 @@ $('steps32Btn').addEventListener('click', function(){ setViewSteps(32); });
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', function(e){
+  if (!$('tutorialOverlay').hidden){
+    if (e.code==='Escape'){ e.preventDefault(); closeTutorial(); }
+    else if (e.code==='Tab'){
+      var focusables = $('tutorialOverlay').querySelectorAll('button');
+      var first = focusables[0], last = focusables[focusables.length-1];
+      if (e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+    return;
+  }
   var tag = document.activeElement && document.activeElement.tagName;
   if ((e.ctrlKey || e.metaKey) && e.code==='KeyZ'){
     if (tag!=='INPUT'){ e.preventDefault(); $('undoBtn').click(); }
@@ -2074,26 +2725,35 @@ document.addEventListener('keydown', function(e){
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/INPUT|TEXTAREA/.test(tag)) return;
   if (e.code==='Space' && tag!=='BUTTON'){
-    e.preventDefault(); play.on ? stopPlay() : startPlay();
-  } else if (e.code==='KeyR'){ randomBtn.click(); }
-  else if (e.code==='KeyK'){ $('keepBtn').click(); }
+    e.preventDefault();
+    if (currentTab==='music') songPlay.on ? stopSong() : startSong();
+    else play.on ? stopPlay() : startPlay();
+  } else if (e.code==='KeyR' && currentTab!=='music'){ randomBtn.click(); }
+  else if (e.code==='KeyK'){ currentTab==='music' ? $('keepSongBtn').click() : $('keepBtn').click(); }
   else if (e.code==='Digit1'){ showTab('sfx'); }
   else if (e.code==='Digit2'){ showTab('edit'); }
-  else if (e.code==='Digit3'){ showTab('export'); }
+  else if (e.code==='Digit3'){ showTab('music'); }
+  else if (e.code==='Digit4'){ showTab('export'); }
   else if (e.code==='KeyE' && !$('view-edit').hidden){ setTool(!paint.erase); }
+  else if (e.code==='KeyE' && currentTab==='music'){ setMusicTool(!musicErase); }
 });
 
 
 /* ---------- engine shell: tabs + status bar ---------- */
 function showTab(name){
   endStroke(); /* flush any in-progress note edit before leaving the grid */
+  if (typeof endMusicStroke==='function') endMusicStroke();
+  if (name!==currentTab){ stopPlay(true); if (typeof stopSong==='function') stopSong(true); }
+  currentTab = name;
+  document.querySelector('.head').hidden = name==='music' || name==='export';
   document.querySelectorAll('[data-tab]').forEach(function(btn){
     btn.setAttribute('aria-selected', String(btn.dataset.tab===name));
   });
-  ['sfx','edit','export'].forEach(function(v){
+  ['sfx','edit','music','export'].forEach(function(v){
     $('view-'+v).hidden = v!==name;
   });
   if (name==='edit'){ resizeCanvas(); requestRender(); }
+  else if (name==='music'){ syncMusicAll(); }
   else {
     /* SFX/Export always show the current (possibly just-edited) sound */
     cur.name = nameEl.value || cur.name;
@@ -2113,9 +2773,48 @@ function showTab(name){
 document.querySelectorAll('[data-tab]').forEach(function(btn){
   btn.addEventListener('click', function(){ showTab(btn.dataset.tab); });
 });
+$('goExportSongBtn').addEventListener('click', function(){ showTab('export'); });
+
+/* ---------- tutorial / how to ---------- */
+var tutorialReturnFocus = null;
+function openTutorial(){
+  tutorialReturnFocus = document.activeElement;
+  $('tutorialOverlay').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('tutorialCloseBtn').focus();
+}
+function closeTutorial(){
+  $('tutorialOverlay').hidden = true;
+  document.body.style.overflow = '';
+  if (tutorialReturnFocus && tutorialReturnFocus.focus) tutorialReturnFocus.focus();
+}
+$('helpBtn').addEventListener('click', openTutorial);
+$('tutorialCloseBtn').addEventListener('click', closeTutorial);
+$('tutorialOverlay').addEventListener('click', function(e){
+  if (e.target === this) closeTutorial();
+});
+function syncExportNames(){
+  var sn = $('exportSoundName');
+  if (sn) sn.textContent = nameEl.value || cur.name || 'Sound';
+  var gn = $('exportSongName');
+  if (gn && typeof song !== 'undefined' && song)
+    gn.textContent = (typeof songNameEl !== 'undefined' && songNameEl && songNameEl.value) || song.name || 'Song';
+}
 function updateStatusBar(){
+  syncExportNames();
   var nameEl2 = $('sbName'); if (!nameEl2) return;
+  if (typeof currentTab!=='undefined' && currentTab==='music' && typeof song!=='undefined'){
+    nameEl2.textContent = songNameEl.value || song.name || 'Song';
+    $('sbStepsK').textContent = 'TEMPO'; $('sbWaveK').textContent = 'KEY';
+    $('sbSteps').textContent = song.bpm+' BPM';
+    $('sbWave').textContent = C.ROOT_NAMES[song.root]+' '+C.SCALES[song.scale].label;
+    $('sbTake').textContent = currentSongTakeId ? '#'+currentSongTakeId : '—';
+    $('sbState').textContent = songPlay.on ? 'PLAYING' : 'READY';
+    $('sbDot').classList.toggle('playing', songPlay.on);
+    return;
+  }
   var dom = C.dominantWave(cur);
+  $('sbStepsK').textContent = 'STEPS'; $('sbWaveK').textContent = 'WAVE';
   nameEl2.textContent = nameEl.value || cur.name || 'Sound';
   $('sbSteps').textContent = C.usedSteps(cur) || '0';
   $('sbWave').textContent = dom ? waveLabel(dom.wave)+(dom.uniform?'':' +more') : '—';
@@ -2123,6 +2822,1122 @@ function updateStatusBar(){
   $('sbState').textContent = play.on ? 'PLAYING' : 'READY';
   $('sbDot').classList.toggle('playing', play.on);
 }
+
+
+/* ================= MUSIC TRACKER UI ================= */
+var currentTab = 'sfx';
+var song = C.genSong('happy');
+var songCounts = { happy:1 }, activeSongPreset = 'happy';
+var selPattern = 0, selChannel = 'lead', musicErase = false;
+var mutedCh = {}, soloCh = {}, playMode = 'song';
+var songTakes = [], songTakeSeq = 0, currentSongTakeId = null;
+var songNameEl = $('songName'), musicStatusEl = $('musicStatus');
+var musicGridEl = $('musicGrid'), mctx = musicGridEl.getContext('2d');
+var musicDirty = true;
+function setMusicStatus(html){
+  musicStatusEl.innerHTML = html;
+  var es = $('exportSongStatus');
+  if (es && typeof currentTab !== 'undefined' && currentTab==='export') es.innerHTML = html;
+  syncExportNames();
+}
+function chanMeta(id){ return C.CHANNELS.filter(function(c){return c.id===id;})[0]; }
+function patternLetter(i){ return String.fromCharCode(65+i); }
+function stepDur(){ return 60/song.bpm/4; }
+function audible(id){
+  var anySolo = C.CHANNELS.some(function(c){ return soloCh[c.id]; });
+  return !mutedCh[id] && (!anySolo || soloCh[id]);
+}
+var MOOD_ICON = { happy:'bounce', chill:'whoosh', boss:'explosion', menu:'click', win:'win',
+  adventure:'compass', spooky:'ghost', racing:'flag', puzzle:'puzzle', space:'rocket',
+  victory:'medal', gameover:'skull', shop:'shop' };
+
+/* ---- song takes / history ---- */
+function songKey(s){ return JSON.stringify(C.serializeSong(s)); }
+function addSongTake(){
+  song.name = songNameEl.value || song.name || 'Song';
+  var key = songKey(song);
+  var existing = songTakes.filter(function(t){ return songKey(t.song)===key; })[0];
+  if (existing){ currentSongTakeId = existing.id; renderSongHistory(); return existing; }
+  var entry = { id:++songTakeSeq, song:C.cloneSong(song), starred:false };
+  songTakes.push(entry); currentSongTakeId = entry.id;
+  while (songTakes.length > 24){
+    var idx = songTakes.findIndex(function(t){ return t.id!==currentSongTakeId && !t.starred; });
+    if (idx<0) break; songTakes.splice(idx,1);
+  }
+  renderSongHistory(); return entry;
+}
+function updateSongTake(){ /* edits fold into the current take */
+  song.name = songNameEl.value || song.name || 'Song';
+  var entry = songTakes.filter(function(t){ return t.id===currentSongTakeId; })[0];
+  if (entry){ entry.song = C.cloneSong(song); renderSongHistory(); }
+  else addSongTake();
+  syncKeepSongBtn();
+}
+function renderSongHistory(){
+  var el = $('songHistory'); if (!el) return;
+  updateStatusBar();
+  el.innerHTML = '';
+  if (!songTakes.length){
+    el.innerHTML = '<span class="empty">No songs yet — tap a preset and it will land here.</span>';
+  }
+  songTakes.slice().reverse().forEach(function(entry){
+    var s = entry.song;
+    var card = document.createElement('div');
+    card.className = 'take' + (entry.id===currentSongTakeId ? ' current' : '');
+    card.style.setProperty('--c', entry.starred ? '#ff79a6' : '#59c7f9');
+    var main = document.createElement('button');
+    main.className = 'takemain'; main.title = 'Load and play '+s.name;
+    var leadNotes = s.patterns[0].lead.filter(Boolean).length;
+    main.innerHTML = '<span class="tname" style="padding-right:24px">'+esc(s.name)+'</span>'+
+      '<span class="ttype">#'+entry.id+' · '+s.bpm+' BPM · '+C.ROOT_NAMES[s.root]+' '+
+      esc(C.SCALES[s.scale].label)+'<br>'+s.patterns.length+' pattern'+(s.patterns.length>1?'s':'')+
+      ' · '+leadNotes+' lead notes</span>';
+    main.addEventListener('click', function(){
+      activeSongPreset = null;
+      loadSong(C.cloneSong(s), { play:true });
+      currentSongTakeId = entry.id; renderSongHistory(); syncKeepSongBtn();
+      setMusicStatus('Back to <b>'+esc(s.name)+'</b> from history.');
+    });
+    var star = document.createElement('button');
+    star.className = 'star' + (entry.starred ? ' on' : '');
+    star.innerHTML = ICONS.star;
+    star.title = entry.starred ? 'Unstar' : 'Star as a keeper';
+    star.setAttribute('aria-label', (entry.starred?'Unstar ':'Star ')+s.name);
+    star.setAttribute('aria-pressed', String(entry.starred));
+    star.addEventListener('click', function(){
+      if (!entry.starred) burstConfetti(star);
+      entry.starred = !entry.starred;
+      renderSongHistory(); syncKeepSongBtn();
+      setMusicStatus(entry.starred ? 'Kept <b>'+esc(s.name)+'</b>.' : 'Unstarred <b>'+esc(s.name)+'</b>.');
+    });
+    card.appendChild(main); card.appendChild(star); el.appendChild(card);
+  });
+  syncKeepSongBtn();
+}
+function syncKeepSongBtn(){
+  var entry = songTakes.filter(function(t){ return t.id===currentSongTakeId; })[0];
+  var on = !!(entry && entry.starred);
+  var btn = $('keepSongBtn');
+  btn.innerHTML = ICONS.heart+'<span>'+(on?'Kept':'Keep song')+'</span>';
+  btn.classList.toggle('kept', on);
+  btn.style.background = on ? 'var(--pink)' : '';
+  btn.style.color = on ? '#3a0a1e' : '';
+}
+
+/* ---- loading / presets ---- */
+function loadSong(s, opts){
+  opts = opts || {};
+  song = s; selPattern = 0; musicErase = false;
+  songNameEl.value = s.name;
+  syncMusicAll();
+  if (opts.play) startSong();
+}
+var songPresetsEl = $('songPresets'), songPresetBtns = {};
+C.MOODS.forEach(function(m){
+  var b = document.createElement('button');
+  b.className = 'preset'; b.dataset.id = m.id==='win' ? 'win-song' : m.id;
+  b.innerHTML = '<span class="pico">'+ICONS[MOOD_ICON[m.id]]+'</span><span>'+m.label+'</span><span class="count"></span>';
+  b.title = m.label+' song — press again for a new variation';
+  b.addEventListener('click', function(){
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    songCounts[m.id] = (songCounts[m.id]||0) + 1;
+    var s = C.genSong(m.id);
+    s.name = songCounts[m.id] > 1 ? m.label+' '+songCounts[m.id] : m.label;
+    activeSongPreset = m.id;
+    loadSong(s, { play:true }); addSongTake();
+    setMusicStatus('<b>'+esc(m.label)+' · take '+songCounts[m.id]+'</b> — '+s.bpm+' BPM in '+
+      C.ROOT_NAMES[s.root]+' '+C.SCALES[s.scale].label+'. Press again for another variation, or paint to change it.');
+  });
+  songPresetsEl.appendChild(b); songPresetBtns[m.id] = b;
+});
+(function(){
+  var b = document.createElement('button');
+  b.className = 'preset'; b.dataset.id = 'random-song';
+  b.innerHTML = '<span class="pico">'+ICONS.dice+'</span><span>Random</span><span class="count"></span>';
+  b.title = 'Random song';
+  b.addEventListener('click', function(){
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    songCounts.random = (songCounts.random||0) + 1;
+    var s = C.genSong('random');
+    s.name = songCounts.random > 1 ? 'Random '+songCounts.random : 'Random';
+    activeSongPreset = null;
+    loadSong(s, { play:true }); addSongTake();
+    setMusicStatus('<b>'+esc(s.name)+'</b> — '+s.bpm+' BPM in '+C.ROOT_NAMES[s.root]+' '+
+      C.SCALES[s.scale].label+'. A brand-new song from scratch.');
+  });
+  songPresetsEl.appendChild(b); songPresetBtns.random = b;
+})();
+function syncSongPresets(){
+  C.MOODS.forEach(function(m){
+    var b = songPresetBtns[m.id];
+    b.classList.toggle('active', activeSongPreset===m.id);
+    b.querySelector('.count').textContent = songCounts[m.id] ? 'take '+songCounts[m.id] : '';
+  });
+  songPresetBtns.random.querySelector('.count').textContent =
+    songCounts.random ? 'take '+songCounts.random : '';
+}
+$('newSongBtn').addEventListener('click', function(){
+  stopSong();
+  var s = { name:'Untitled', bpm:song.bpm, root:song.root, scale:song.scale,
+    order:[0], patterns:[C.blankPattern()] };
+  activeSongPreset = null;
+  loadSong(s); addSongTake();
+  setMusicStatus('<b>Empty song.</b> Tip: paint Drums first (kick on beats), then Bass, then a Lead tune on top.');
+});
+$('keepSongBtn').addEventListener('click', function(){
+  var entry = songTakes.filter(function(t){ return t.id===currentSongTakeId; })[0];
+  if (!entry) entry = addSongTake();
+  if (entry.starred){ setMusicStatus('<b>'+esc(entry.song.name)+'</b> is already kept.'); return; }
+  entry.starred = true; renderSongHistory();
+  burstConfetti($('keepSongBtn'));
+  setMusicStatus('Kept <b>'+esc(entry.song.name)+'</b> — export it in the Export tab to save it for good.');
+});
+songNameEl.addEventListener('input', function(){
+  song.name = songNameEl.value; updateStatusBar();
+});
+songNameEl.addEventListener('change', updateSongTake);
+
+/* ---- transport / scheduler ---- */
+var songPlay = { on:false, bus:null, gains:{}, timer:null, nextTime:0,
+  pos:0, step:0, queue:[], shownPos:-1, shownStep:-1 };
+function scheduleMusicStep(ctx, gains, pattern, step, at, dur){
+  C.CHANNELS.forEach(function(ch){
+    var v = pattern[ch.id][step];
+    if (v===null || v===undefined) return;
+    var n;
+    if (ch.id==='drums'){
+      n = v==='kick' ? {p:41,w:'drum',v:7,fx:'none'}
+        : v==='snare' ? {p:66,w:'noise',v:6,fx:'none'}
+        : {p:84,w:'noise',v:3,fx:'none'};
+      C.buildNote(ctx, gains[ch.id], n, at, dur, null);
+    } else {
+      var hold = ch.id==='harmony' ? dur*4 : ch.id==='bass' ? dur*1.9 : dur*1.7;
+      C.buildNote(ctx, gains[ch.id], {p:v,w:ch.wave,v:ch.vol,fx:'none'}, at, hold, null);
+    }
+  });
+}
+function startSong(){
+  ensureAudio(); stopPlay(true); stopSong(true);
+  songPlay.bus = AC.createGain(); songPlay.bus.gain.value = 0.9;
+  songPlay.bus.connect(master);
+  songPlay.gains = {};
+  C.CHANNELS.forEach(function(ch){
+    var g = AC.createGain(); g.gain.value = audible(ch.id) ? 1 : 0;
+    g.connect(songPlay.bus); songPlay.gains[ch.id] = g;
+  });
+  songPlay.on = true; songPlay.pos = 0; songPlay.step = 0;
+  songPlay.queue = []; songPlay.shownPos = -1; songPlay.shownStep = -1;
+  songPlay.nextTime = AC.currentTime + 0.08;
+  songPlay.timer = setInterval(function(){
+    while (songPlay.on && songPlay.nextTime < AC.currentTime + 0.16){
+      var patIdx = playMode==='song' ? song.order[songPlay.pos] : selPattern;
+      var pattern = song.patterns[Math.min(patIdx, song.patterns.length-1)];
+      scheduleMusicStep(AC, songPlay.gains, pattern, songPlay.step, songPlay.nextTime, stepDur());
+      songPlay.queue.push({ time:songPlay.nextTime, pos:songPlay.pos, step:songPlay.step, pat:patIdx });
+      songPlay.nextTime += stepDur();
+      songPlay.step++;
+      if (songPlay.step >= 32){ songPlay.step = 0; songPlay.pos = (songPlay.pos+1) % song.order.length; }
+    }
+  }, 30);
+  syncSongTransport(); musicDirty = true;
+}
+function stopSong(silent){
+  if (songPlay.timer) clearInterval(songPlay.timer);
+  if (songPlay.bus){ try{ songPlay.bus.disconnect(); }catch(e){} }
+  songPlay.on = false; songPlay.bus = null; songPlay.timer = null; songPlay.queue = [];
+  if (!silent){ syncSongTransport(); renderSongStrip(); }
+  musicDirty = true;
+}
+function songPlayhead(){
+  if (!songPlay.on || !AC) return null;
+  var now = AC.currentTime, cur = null;
+  while (songPlay.queue.length && songPlay.queue[0].time <= now)
+    cur = songPlay.queue.shift();
+  if (cur){ songPlay.shownPos = cur.pos; songPlay.shownStep = cur.step; songPlay.shownPat = cur.pat; }
+  if (songPlay.shownStep < 0) return null;
+  return { pos:songPlay.shownPos, step:songPlay.shownStep, pat:songPlay.shownPat };
+}
+function syncSongTransport(){
+  var btn = $('playSongBtn');
+  btn.classList.toggle('playing', songPlay.on);
+  btn.innerHTML = songPlay.on
+    ? ICONS.stop+'<span>Stop</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+    : ICONS.play+'<span>Play song</span>';
+  $('modeSongBtn').classList.toggle('on', playMode==='song');
+  $('modeSongBtn').setAttribute('aria-pressed', String(playMode==='song'));
+  $('modePatternBtn').classList.toggle('on', playMode==='pattern');
+  $('modePatternBtn').setAttribute('aria-pressed', String(playMode==='pattern'));
+  updateStatusBar();
+}
+$('playSongBtn').addEventListener('click', function(){
+  songPlay.on ? stopSong() : startSong();
+});
+$('modeSongBtn').addEventListener('click', function(){
+  playMode = 'song'; syncSongTransport();
+  setMusicStatus('<b>Whole song</b> — patterns play in song order, then loop.');
+  if (songPlay.on) startSong();
+});
+$('modePatternBtn').addEventListener('click', function(){
+  playMode = 'pattern'; syncSongTransport();
+  setMusicStatus('<b>Looping pattern '+patternLetter(selPattern)+'</b> — handy while you paint it.');
+  if (songPlay.on) startSong();
+});
+var bpmEl = $('bpmSlider');
+bpmEl.addEventListener('input', function(){
+  song.bpm = +bpmEl.value; $('bpmOut').textContent = song.bpm+' BPM'; updateStatusBar();
+});
+bpmEl.addEventListener('change', function(){
+  updateSongTake();
+  setMusicStatus('Tempo <b>'+song.bpm+' BPM</b>.');
+});
+
+/* ---- strips: song order + patterns ---- */
+function renderSongStrip(){
+  var el = $('songStrip'); el.innerHTML = '';
+  var head = songPlay.on ? songPlayhead() : null;
+  song.order.forEach(function(patIdx, i){
+    if (i>0){ var ar=document.createElement('span'); ar.className='arrow'; ar.textContent='›'; el.appendChild(ar); }
+    var chip = document.createElement('span');
+    chip.className = 'pchip' + (patIdx===selPattern ? ' sel' : '') +
+      (head && playMode==='song' && head.pos===i ? ' playing-now' : '');
+    var main = document.createElement('button');
+    main.className = 'pmain'; main.textContent = patternLetter(patIdx);
+    main.title = 'Edit pattern '+patternLetter(patIdx);
+    main.addEventListener('click', function(){ selectPattern(patIdx); });
+    chip.appendChild(main);
+    if (song.order.length > 1){
+      var x = document.createElement('button');
+      x.className = 'x'; x.textContent = '×';
+      x.setAttribute('aria-label','Remove pattern '+patternLetter(patIdx)+' from song order');
+      x.addEventListener('click', function(){
+        song.order.splice(i,1); updateSongTake(); renderSongStrip();
+        setMusicStatus('Removed from song order — now <b>'+song.order.map(patternLetter).join(' › ')+'</b>.');
+      });
+      chip.appendChild(x);
+    }
+    el.appendChild(chip);
+  });
+  var add = document.createElement('button');
+  add.className = 'chunky'; add.textContent = '+ Add '+patternLetter(selPattern);
+  add.title = 'Append the selected pattern to the song order';
+  add.addEventListener('click', function(){
+    if (song.order.length >= 32){ setMusicStatus('Song order is full (32 patterns).'); return; }
+    song.order.push(selPattern); updateSongTake(); renderSongStrip();
+    setMusicStatus('Song order: <b>'+song.order.map(patternLetter).join(' › ')+'</b> — then it loops.');
+  });
+  el.appendChild(add);
+}
+function renderPatternStrip(){
+  var el = $('patternStrip'); el.innerHTML = '';
+  song.patterns.forEach(function(p, i){
+    var chip = document.createElement('span');
+    chip.className = 'pchip' + (i===selPattern ? ' sel' : '');
+    var main = document.createElement('button');
+    main.className = 'pmain'; main.textContent = patternLetter(i);
+    main.title = 'Edit pattern '+patternLetter(i);
+    main.addEventListener('click', function(){ selectPattern(i); });
+    chip.appendChild(main); el.appendChild(chip);
+  });
+  var copy = document.createElement('button');
+  copy.className = 'chunky'; copy.textContent = '+ Copy pattern';
+  copy.title = 'Duplicate the selected pattern as a new pattern';
+  copy.addEventListener('click', function(){
+    if (song.patterns.length >= 16){ setMusicStatus('That is the max — 16 patterns.'); return; }
+    song.patterns.push(JSON.parse(JSON.stringify(song.patterns[selPattern])));
+    selPattern = song.patterns.length-1;
+    updateSongTake(); renderPatternStrip(); renderSongStrip(); musicDirty = true;
+    setMusicStatus('<b>Pattern '+patternLetter(selPattern)+'</b> is a copy of the last one — change a few notes, then add it to the song order.');
+  });
+  el.appendChild(copy);
+  var blank = document.createElement('button');
+  blank.className = 'chunky'; blank.textContent = '+ Empty pattern';
+  blank.addEventListener('click', function(){
+    if (song.patterns.length >= 16){ setMusicStatus('That is the max — 16 patterns.'); return; }
+    song.patterns.push(C.blankPattern());
+    selPattern = song.patterns.length-1;
+    updateSongTake(); renderPatternStrip(); renderSongStrip(); musicDirty = true;
+    setMusicStatus('<b>Pattern '+patternLetter(selPattern)+'</b> is empty — paint it, then add it to the song order.');
+  });
+  el.appendChild(blank);
+  if (song.patterns.length > 1){
+    var del = document.createElement('button');
+    del.className = 'chunky'; del.textContent = 'Delete '+patternLetter(selPattern);
+    del.addEventListener('click', function(){
+      var gone = selPattern;
+      song.patterns.splice(gone,1);
+      song.order = song.order.filter(function(i){ return i!==gone; })
+        .map(function(i){ return i>gone ? i-1 : i; });
+      if (!song.order.length) song.order = [0];
+      selPattern = Math.min(selPattern, song.patterns.length-1);
+      updateSongTake(); renderPatternStrip(); renderSongStrip(); musicDirty = true;
+      setMusicStatus('Deleted pattern <b>'+patternLetter(gone)+'</b>.');
+    });
+    el.appendChild(del);
+  }
+  var clear = document.createElement('button');
+  clear.className = 'chunky'; clear.textContent = 'Clear '+patternLetter(selPattern);
+  clear.addEventListener('click', function(){
+    song.patterns[selPattern] = C.blankPattern();
+    updateSongTake(); musicDirty = true;
+    setMusicStatus('Pattern <b>'+patternLetter(selPattern)+'</b> cleared.');
+  });
+  el.appendChild(clear);
+}
+function selectPattern(i){
+  selPattern = i;
+  renderPatternStrip(); renderSongStrip(); musicDirty = true;
+  if (songPlay.on && playMode==='pattern') startSong();
+}
+
+/* ---- channel tabs with mute/solo ---- */
+function renderChannelTabs(){
+  var el = $('channelTabs'); el.innerHTML = '';
+  C.CHANNELS.forEach(function(ch){
+    var tab = document.createElement('div');
+    tab.className = 'chtab' + (ch.id===selChannel ? ' on' : '');
+    tab.style.setProperty('--c', ch.color);
+    tab.dataset.channel = ch.id;
+    var main = document.createElement('button');
+    main.className = 'chmain'; main.style.cssText = 'display:block;width:100%;text-align:left;color:inherit';
+    main.setAttribute('aria-pressed', String(ch.id===selChannel));
+    main.innerHTML = '<span class="chname"><span class="chdot"></span>'+ch.label+'</span>'+
+      '<span class="chhint">'+ch.hint+'</span>';
+    main.addEventListener('click', function(){
+      selChannel = ch.id; renderChannelTabs(); musicDirty = true;
+      setMusicStatus('<b>'+ch.label+'</b> — '+ch.hint.toLowerCase()+'. Paint on the grid; the other channels keep playing.');
+    });
+    var ms = document.createElement('div'); ms.className = 'msrow';
+    var mute = document.createElement('button');
+    mute.className = 'msbtn' + (mutedCh[ch.id] ? ' mute-on' : '');
+    mute.textContent = 'Mute'; mute.setAttribute('aria-pressed', String(!!mutedCh[ch.id]));
+    mute.setAttribute('aria-label','Mute '+ch.label);
+    mute.addEventListener('click', function(){
+      mutedCh[ch.id] = !mutedCh[ch.id]; applyChannelGains(); renderChannelTabs();
+    });
+    var solo = document.createElement('button');
+    solo.className = 'msbtn' + (soloCh[ch.id] ? ' solo-on' : '');
+    solo.textContent = 'Solo'; solo.setAttribute('aria-pressed', String(!!soloCh[ch.id]));
+    solo.setAttribute('aria-label','Solo '+ch.label);
+    solo.addEventListener('click', function(){
+      soloCh[ch.id] = !soloCh[ch.id]; applyChannelGains(); renderChannelTabs();
+      setMusicStatus(soloCh[ch.id]
+        ? '<b>'+ch.label+' solo</b> — only this channel plays. Tap Solo again to bring everyone back.'
+        : 'Solo off — all channels play.');
+    });
+    ms.appendChild(mute); ms.appendChild(solo);
+    tab.appendChild(main); tab.appendChild(ms); el.appendChild(tab);
+  });
+}
+function applyChannelGains(){
+  if (!songPlay.on) return;
+  C.CHANNELS.forEach(function(ch){
+    if (songPlay.gains[ch.id]) songPlay.gains[ch.id].gain.value = audible(ch.id) ? 1 : 0;
+  });
+}
+
+/* ---- scale lock + root ---- */
+var scaleChipsEl = $('scaleChips'), scaleBtns = {};
+Object.keys(C.SCALES).forEach(function(id){
+  var b = document.createElement('button');
+  b.className = 'chip'; b.style.setProperty('--fx', '#42e876');
+  b.innerHTML = '<span>'+C.SCALES[id].label+'</span>';
+  b.title = id==='chromatic' ? 'Every note allowed (pro mode)' : 'Only '+C.SCALES[id].label+' notes — always fits';
+  b.addEventListener('click', function(){
+    if (song.scale===id) return;
+    song.scale = id; refitNotes(); syncScaleRow(); updateSongTake(); musicDirty = true;
+    setMusicStatus(id==='chromatic'
+      ? '<b>Chromatic</b> — every note allowed. Careful, some will clash!'
+      : '<b>'+C.SCALES[id].label+' scale lock</b> — notes re-fitted, everything you paint will fit.');
+  });
+  scaleChipsEl.appendChild(b); scaleBtns[id] = b;
+});
+var rootSelect = $('rootSelect');
+C.ROOT_NAMES.forEach(function(n, i){
+  var o = document.createElement('option'); o.value = i; o.textContent = n;
+  rootSelect.appendChild(o);
+});
+rootSelect.addEventListener('change', function(){
+  var newRoot = +rootSelect.value;
+  var delta = ((newRoot - song.root) % 12 + 12) % 12;
+  if (delta > 6) delta -= 12;
+  song.root = newRoot;
+  if (delta) C.CHANNELS.slice(0,3).forEach(function(ch){
+    song.patterns.forEach(function(p){
+      p[ch.id] = p[ch.id].map(function(n){ return n===null ? null : n+delta; });
+    });
+  });
+  refitNotes(); updateSongTake(); musicDirty = true;
+  setMusicStatus('Root is now <b>'+C.ROOT_NAMES[song.root]+'</b> — the whole song moved with it.');
+});
+function refitNotes(){
+  C.CHANNELS.slice(0,3).forEach(function(ch){
+    song.patterns.forEach(function(p){
+      p[ch.id] = p[ch.id].map(function(n){
+        return n===null ? null : C.snapPitch(song.root, song.scale, n, ch.lo, ch.hi);
+      });
+    });
+  });
+}
+function syncScaleRow(){
+  Object.keys(scaleBtns).forEach(function(id){
+    scaleBtns[id].classList.toggle('on', song.scale===id);
+    scaleBtns[id].setAttribute('aria-pressed', String(song.scale===id));
+  });
+  rootSelect.value = song.root;
+}
+
+/* ---- music grid ---- */
+function musicRows(){
+  if (selChannel==='drums') return ['hat','snare','kick'];
+  var ch = chanMeta(selChannel);
+  return C.scalePitches(song.root, song.scale, ch.lo, ch.hi).reverse();
+}
+function musicGeom(){
+  var w = musicGridEl.clientWidth, h = musicGridEl.clientHeight;
+  var labelW = selChannel==='drums' ? 52 : 34;
+  var rows = musicRows();
+  return { w:w, h:h, labelW:labelW, rows:rows,
+    cellW:(w-labelW)/32, cellH:h/rows.length };
+}
+function resizeMusicCanvas(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  musicGridEl.width = musicGridEl.clientWidth*dpr;
+  musicGridEl.height = musicGridEl.clientHeight*dpr;
+  mctx.setTransform(dpr,0,0,dpr,0,0);
+  musicDirty = true;
+}
+function drawMusicGrid(){
+  if (musicGridEl.clientWidth<50 || musicGridEl.clientHeight<50) return;
+  var g = musicGeom(), ch = chanMeta(selChannel);
+  var pattern = song.patterns[selPattern];
+  var cs = getComputedStyle(document.documentElement);
+  function gv(n){ return cs.getPropertyValue(n).trim(); }
+  mctx.clearRect(0,0,g.w,g.h);
+  mctx.fillStyle = gv('--grid-bg'); mctx.fillRect(0,0,g.w,g.h);
+  g.rows.forEach(function(row, r){
+    var y = r*g.cellH;
+    if (selChannel!=='drums' && ((row-song.root)%12+12)%12===0){
+      mctx.fillStyle = gv('--grid-c'); mctx.fillRect(g.labelW,y,g.w-g.labelW,g.cellH);
+      mctx.fillStyle = gv('--grid-label-c');
+      mctx.font = '600 10px "IBM Plex Mono",ui-monospace,monospace';
+      mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+      mctx.fillText(C.ROOT_NAMES[song.root]+(Math.floor(row/12)-1), g.labelW/2, y+g.cellH/2+0.5);
+    }
+    if (selChannel==='drums'){
+      mctx.fillStyle = gv('--grid-label');
+      mctx.font = '700 11px "Nunito",sans-serif';
+      mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+      mctx.fillText(row.toUpperCase(), g.labelW/2, y+g.cellH/2);
+      if (r>0){ mctx.strokeStyle = gv('--grid-line-strong'); mctx.beginPath();
+        mctx.moveTo(g.labelW,y); mctx.lineTo(g.w,y); mctx.stroke(); }
+    }
+  });
+  for (var i=0;i<=32;i++){
+    var x = g.labelW + i*g.cellW;
+    mctx.strokeStyle = i%16===0 ? gv('--grid-end') : i%4===0 ? gv('--grid-line-strong') : gv('--grid-line');
+    mctx.lineWidth = i%16===0 ? 1.6 : 1;
+    mctx.beginPath(); mctx.moveTo(x,0); mctx.lineTo(x,g.h); mctx.stroke();
+  }
+  var head = songPlayhead();
+  if (head && head.pat===selPattern){
+    mctx.fillStyle = gv('--grid-head');
+    mctx.fillRect(g.labelW+head.step*g.cellW, 0, g.cellW, g.h);
+  }
+  /* ghost dots: other melodic channels, for context */
+  if (selChannel!=='drums'){
+    C.CHANNELS.slice(0,3).forEach(function(other){
+      if (other.id===selChannel) return;
+      mctx.fillStyle = other.color; mctx.globalAlpha = 0.35;
+      pattern[other.id].forEach(function(n, step){
+        if (n===null) return;
+        var r = g.rows.indexOf(n); if (r<0) return;
+        mctx.beginPath();
+        mctx.arc(g.labelW+(step+0.5)*g.cellW, (r+0.5)*g.cellH, Math.max(2,g.cellW*0.16), 0, 7);
+        mctx.fill();
+      });
+    });
+    mctx.globalAlpha = 1;
+  }
+  /* selected channel notes */
+  pattern[selChannel].forEach(function(v, step){
+    if (v===null || v===undefined) return;
+    var r = g.rows.indexOf(v); if (r<0) return;
+    var x = g.labelW+step*g.cellW, y = r*g.cellH;
+    var isHead = head && head.pat===selPattern && head.step===step;
+    mctx.globalAlpha = isHead ? 1 : 0.92;
+    mctx.fillStyle = ch.color;
+    var pad = selChannel==='drums' ? 3 : 1;
+    var hh = selChannel==='drums' ? Math.min(g.cellH-6, 34) : g.cellH-2;
+    mctx.beginPath();
+    var rx=x+pad, ry=y+(g.cellH-hh)/2, rw=g.cellW-pad*2;
+    if (mctx.roundRect) mctx.roundRect(rx,ry,rw,hh,4); else mctx.rect(rx,ry,rw,hh);
+    mctx.fill();
+    mctx.globalAlpha = 1;
+  });
+  if (musicHover && !musicStroke){
+    mctx.strokeStyle = musicErase ? '#ff8e8d' : gv('--grid-hover');
+    mctx.lineWidth = 1.5;
+    mctx.strokeRect(g.labelW+musicHover.step*g.cellW+0.75,
+      musicHover.row*g.cellH+0.75, g.cellW-1.5, g.cellH-1.5);
+  }
+}
+(function musicFrame(){
+  requestAnimationFrame(musicFrame);
+  if (currentTab!=='music') return;
+  if (songPlay.on){
+    var head = songPlayhead();
+    if (head && head.pos!==musicFrame.lastPos){
+      musicFrame.lastPos = head.pos; renderSongStrip();
+    }
+    drawMusicGrid(); musicDirty = false;
+  } else if (musicDirty){ drawMusicGrid(); musicDirty = false; }
+})();
+
+/* ---- painting ---- */
+var musicStroke = null, musicHover = null;
+function musicCellAt(e){
+  var rect = musicGridEl.getBoundingClientRect(), g = musicGeom();
+  var x = e.clientX-rect.left, y = e.clientY-rect.top;
+  if (x<g.labelW || y<0 || y>g.h) return null;
+  var step = Math.floor((x-g.labelW)/g.cellW);
+  var row = Math.floor(y/g.cellH);
+  if (step<0||step>=32||row<0||row>=g.rows.length) return null;
+  return { step:step, row:row, value:g.rows[row] };
+}
+function previewMusic(value){
+  ensureAudio();
+  var ch = chanMeta(selChannel), n;
+  if (selChannel==='drums')
+    n = value==='kick' ? {p:41,w:'drum',v:7,fx:'none'}
+      : value==='snare' ? {p:66,w:'noise',v:6,fx:'none'} : {p:84,w:'noise',v:3,fx:'none'};
+  else n = { p:value, w:ch.wave, v:ch.vol, fx:'none' };
+  C.buildNote(AC, master, n, AC.currentTime+0.01, 0.22, null);
+}
+function applyMusicCell(step, value){
+  var row = song.patterns[selPattern][selChannel];
+  if (musicStroke.mode==='erase'){
+    if (row[step]!==null){ row[step] = null; musicStroke.changed = true; }
+  } else {
+    if (row[step]!==value){ row[step] = value; musicStroke.changed = true; }
+    var now = performance.now();
+    if (now-musicStroke.lastPreview>60){ musicStroke.lastPreview = now; previewMusic(value); }
+  }
+  musicDirty = true;
+}
+musicGridEl.addEventListener('pointerdown', function(e){
+  var cell = musicCellAt(e); if (!cell) return;
+  e.preventDefault(); ensureAudio();
+  musicGridEl.setPointerCapture(e.pointerId);
+  var existing = song.patterns[selPattern][selChannel][cell.step];
+  musicStroke = { mode:(musicErase || existing===cell.value) ? 'erase' : 'paint',
+    lastStep:cell.step, lastRow:cell.row, changed:false, lastPreview:0 };
+  applyMusicCell(cell.step, cell.value);
+});
+musicGridEl.addEventListener('pointermove', function(e){
+  var cell = musicCellAt(e);
+  if (!musicStroke){ musicHover = cell; musicDirty = true; return; }
+  if (!cell) return;
+  var g = musicGeom();
+  var from = musicStroke.lastStep, to = cell.step, dir = to>=from?1:-1;
+  for (var s=from; ; s+=dir){
+    var t = from===to ? 1 : Math.abs(s-from)/Math.abs(to-from);
+    var r = Math.round(musicStroke.lastRow + (cell.row-musicStroke.lastRow)*t);
+    applyMusicCell(s, g.rows[Math.max(0,Math.min(g.rows.length-1,r))]);
+    if (s===to) break;
+  }
+  musicStroke.lastStep = cell.step; musicStroke.lastRow = cell.row;
+});
+function endMusicStroke(){
+  if (!musicStroke) return;
+  var changed = musicStroke.changed; musicStroke = null;
+  if (changed){
+    activeSongPreset = activeSongPreset; /* keep preset lit; it is still that family */
+    updateSongTake();
+    setMusicStatus('Edit saved — <b>'+esc(song.name)+'</b>, pattern '+patternLetter(selPattern)+
+      ', '+chanMeta(selChannel).label+'. It plays in the loop right away.');
+  }
+  musicDirty = true;
+}
+musicGridEl.addEventListener('pointerup', endMusicStroke);
+musicGridEl.addEventListener('pointercancel', endMusicStroke);
+musicGridEl.addEventListener('lostpointercapture', endMusicStroke);
+musicGridEl.addEventListener('pointerleave', function(){ musicHover = null; musicDirty = true; });
+var musicPaintBtn = $('musicPaintBtn'), musicEraseBtn = $('musicEraseBtn');
+musicPaintBtn.innerHTML = ICONS.pencil+'<span>Paint</span>';
+musicEraseBtn.innerHTML = ICONS.eraser+'<span>Erase</span>';
+function setMusicTool(erase){
+  musicErase = erase; syncMusicTool();
+  setMusicStatus(erase
+    ? '<b>Erase tool</b> — tap a note to remove it, or drag across notes.'
+    : '<b>Paint tool</b> — drag on the grid to paint '+chanMeta(selChannel).label+' notes.');
+}
+function syncMusicTool(){
+  musicPaintBtn.classList.toggle('on', !musicErase);
+  musicPaintBtn.setAttribute('aria-pressed', String(!musicErase));
+  musicEraseBtn.classList.toggle('on', musicErase);
+  musicEraseBtn.setAttribute('aria-pressed', String(musicErase));
+  musicDirty = true;
+}
+musicPaintBtn.addEventListener('click', function(){ setMusicTool(false); });
+musicEraseBtn.addEventListener('click', function(){ setMusicTool(true); });
+
+/* ---- export / import song ---- */
+function songSlug(){ return slug(songNameEl.value || song.name || 'song'); }
+$('songWavBtn').innerHTML = ICONS.download+'<span>WAV loop</span>';
+$('songWavBtn').addEventListener('click', function(){
+  song.name = songNameEl.value || 'Song';
+  var dur = song.order.length*32*stepDur() + 0.6, sr = 44100;
+  var ctx = new OfflineAudioContext(1, Math.ceil(sr*dur), sr);
+  var comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination);
+  var bus = ctx.createGain(); bus.gain.value = 0.9; bus.connect(comp);
+  var gains = {};
+  C.CHANNELS.forEach(function(ch){
+    var g = ctx.createGain(); g.gain.value = audible(ch.id) ? 1 : 0;
+    g.connect(bus); gains[ch.id] = g;
+  });
+  var t = 0.02;
+  song.order.forEach(function(patIdx){
+    for (var step=0; step<32; step++){
+      scheduleMusicStep(ctx, gains, song.patterns[patIdx], step, t, stepDur());
+      t += stepDur();
+    }
+  });
+  setMusicStatus('Rendering <b>'+esc(song.name)+'.wav</b> — one full loop…');
+  ctx.startRendering().then(function(rendered){
+    download(new Blob([C.encodeWAV(rendered.getChannelData(0), sr)],{type:'audio/wav'}),
+      songSlug()+'.wav');
+    setMusicStatus('Exported <b>'+esc(songSlug())+'.wav</b> — it loops seamlessly in a game.');
+  }).catch(function(err){
+    setMusicStatus('WAV export failed here ('+esc(err.message)+'). Try the JSON export.');
+  });
+});
+$('songJsonBtn').innerHTML = ICONS.code+'<span>JSON file</span>';
+$('songJsonBtn').addEventListener('click', function(){
+  song.name = songNameEl.value || 'Song';
+  download(new Blob([JSON.stringify(C.serializeSong(song), null, 2)],{type:'application/json'}),
+    songSlug()+'.json');
+  setMusicStatus('Exported <b>'+esc(songSlug())+'.json</b> — a game or an AI can read this.');
+});
+$('songCopyBtn').innerHTML = ICONS.copy+'<span>Copy JSON</span>';
+function copyText(text, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ setMusicStatus(okMsg); }, function(){
+      setMusicStatus('Copy was blocked here — use the JSON file export instead.');
+    });
+  } else setMusicStatus('Copy is not available here — use the JSON file export instead.');
+}
+$('songCopyBtn').addEventListener('click', function(){
+  song.name = songNameEl.value || 'Song';
+  copyText(JSON.stringify(C.serializeSong(song)),
+    'Song JSON copied — paste it into a game, or give it to an AI to remix.');
+});
+$('songLoadBtn').innerHTML = ICONS.upload+'<span>Load JSON</span>';
+$('songLoadBtn').addEventListener('click', function(){ $('songLoadFile').click(); });
+function loadSongJsonText(text){
+  var obj = parseJsonLoose(text), err = validateSongJson(obj);
+  if (err) throw new Error(err);
+  var s = C.deserializeSong(obj);
+  activeSongPreset = null;
+  loadSong(s, { play:true }); addSongTake();
+  setMusicStatus('Loaded <b>'+esc(s.name)+'</b> — '+s.bpm+' BPM, '+s.patterns.length+
+    ' pattern'+(s.patterns.length>1?'s':'')+', order '+s.order.map(patternLetter).join(' › ')+'.');
+  return s;
+}
+$('songLoadFile').addEventListener('change', function(e){
+  var file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  file.text().then(loadSongJsonText).catch(function(e){
+    setMusicStatus(e && e.message ? esc(e.message) : 'That file is not a Sound Machine song JSON.');
+  });
+});
+/* ---- create with AI: prompts, skill file, paste import ----
+   One source of truth for the formats an AI is told about: the same
+   rules + examples go into both copy-paste prompts and the
+   downloadable skill, and the validators below enforce exactly
+   those rules on import, with a specific message per mistake. */
+var WAVE_ID_LIST = C.WAVES.map(function(w){ return w.id; });
+var FX_ID_LIST = C.FX.map(function(f){ return f.id; });
+function isInt(v){ return typeof v==='number' && isFinite(v) && Math.floor(v)===v; }
+function parseJsonLoose(text){
+  var t = String(text||'').replace(/^﻿/, '').trim()
+    .replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  try { return JSON.parse(t); } catch(e) { /* fall through to extraction */ }
+  var a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a>=0 && b>a){
+    try { return JSON.parse(t.slice(a, b+1)); } catch(e) { /* report below */ }
+  }
+  throw new Error('That is not valid JSON. Paste only the JSON object the AI replied with — no explanation around it.');
+}
+function validateSoundJson(obj){
+  if (!obj || typeof obj!=='object' || Array.isArray(obj))
+    return 'That is not a sound JSON object. It should start with {"app":"sound-machine","type":"sound", ...}.';
+  if (obj.type==='song' || Array.isArray(obj.patterns))
+    return 'That is a song JSON — paste it into the Paste song JSON box instead.';
+  if (obj.app!=null && obj.app!=='sound-machine')
+    return '"app" must be "sound-machine" (got '+JSON.stringify(obj.app)+').';
+  if (obj.type!=null && obj.type!=='sound')
+    return '"type" must be "sound" (got '+JSON.stringify(obj.type)+').';
+  if (!Array.isArray(obj.notes) || obj.notes.length<1 || obj.notes.length>32)
+    return '"notes" must be an array of 1–32 steps (got '+
+      (Array.isArray(obj.notes) ? obj.notes.length+' steps' : 'no array')+').';
+  if (obj.stepMs!=null && !(typeof obj.stepMs==='number' && obj.stepMs>=35 && obj.stepMs<=260))
+    return '"stepMs" must be a number from 35 to 260 (got '+JSON.stringify(obj.stepMs)+').';
+  if (obj.wobble!=null && !(typeof obj.wobble==='number' && obj.wobble>=0 && obj.wobble<=1))
+    return '"wobble" must be a number from 0 to 1 (got '+JSON.stringify(obj.wobble)+').';
+  if (obj.decay!=null && !(typeof obj.decay==='number' && obj.decay>=0 && obj.decay<=1))
+    return '"decay" must be a number from 0 to 1 (got '+JSON.stringify(obj.decay)+').';
+  if (obj.name!=null && typeof obj.name!=='string')
+    return '"name" must be a string.';
+  var heard = 0;
+  for (var i=0;i<obj.notes.length;i++){
+    var n = obj.notes[i];
+    if (n===null) continue;
+    if (!n || typeof n!=='object' || Array.isArray(n))
+      return 'Step '+(i+1)+' must be null (a rest) or a note object {"p":..,"w":..,"v":..,"fx":..}.';
+    if (!isInt(n.p) || n.p<C.PITCH_MIN || n.p>C.PITCH_MAX)
+      return 'Step '+(i+1)+': "p" must be a MIDI pitch from '+C.PITCH_MIN+' to '+C.PITCH_MAX+
+        ' (got '+JSON.stringify(n.p)+').';
+    if (WAVE_ID_LIST.indexOf(n.w)<0)
+      return 'Step '+(i+1)+': "w" must be one of '+WAVE_ID_LIST.join(', ')+
+        ' (got '+JSON.stringify(n.w)+').';
+    if (n.v!=null && (!isInt(n.v) || n.v<1 || n.v>7))
+      return 'Step '+(i+1)+': "v" must be a volume from 1 to 7 (got '+JSON.stringify(n.v)+').';
+    if (n.fx!=null && FX_ID_LIST.indexOf(n.fx)<0)
+      return 'Step '+(i+1)+': "fx" must be one of '+FX_ID_LIST.join(', ')+
+        ' (got '+JSON.stringify(n.fx)+').';
+    heard++;
+  }
+  if (!heard) return 'Every step is a rest (null) — the sound would be silent. Add at least one note.';
+  return null;
+}
+function validateSongJson(obj){
+  if (!obj || typeof obj!=='object' || Array.isArray(obj))
+    return 'That is not a song JSON object. It should start with {"app":"sound-machine","type":"song", ...}.';
+  if (obj.type==='sound' || Array.isArray(obj.notes))
+    return 'That is a sound JSON — paste it into the Paste sound JSON box instead.';
+  if (obj.app!=null && obj.app!=='sound-machine')
+    return '"app" must be "sound-machine" (got '+JSON.stringify(obj.app)+').';
+  if (obj.type!=null && obj.type!=='song')
+    return '"type" must be "song" (got '+JSON.stringify(obj.type)+').';
+  if (!Array.isArray(obj.patterns) || obj.patterns.length<1 || obj.patterns.length>16)
+    return '"patterns" must be an array of 1–16 patterns (got '+
+      (Array.isArray(obj.patterns) ? obj.patterns.length : 'no array')+').';
+  if (obj.bpm!=null && !(typeof obj.bpm==='number' && obj.bpm>=60 && obj.bpm<=180))
+    return '"bpm" must be a number from 60 to 180 (got '+JSON.stringify(obj.bpm)+').';
+  if (obj.root!=null && !(isInt(obj.root) && obj.root>=0 && obj.root<=11) &&
+      C.ROOT_NAMES.indexOf(String(obj.root).toUpperCase())<0)
+    return '"root" must be one of '+C.ROOT_NAMES.join(', ')+' (got '+JSON.stringify(obj.root)+').';
+  if (obj.scale!=null && !C.SCALES[obj.scale])
+    return '"scale" must be one of '+Object.keys(C.SCALES).join(', ')+
+      ' (got '+JSON.stringify(obj.scale)+').';
+  if (obj.name!=null && typeof obj.name!=='string')
+    return '"name" must be a string.';
+  if (obj.order!=null){
+    if (!Array.isArray(obj.order) || obj.order.length<1 || obj.order.length>32)
+      return '"order" must be an array of 1–32 pattern indexes, like [0,1,0,1].';
+    for (var oi=0;oi<obj.order.length;oi++)
+      if (!isInt(obj.order[oi]) || obj.order[oi]<0 || obj.order[oi]>=obj.patterns.length)
+        return '"order" entry '+(oi+1)+' is '+JSON.stringify(obj.order[oi])+
+          ', but there are only '+obj.patterns.length+' pattern(s) (indexes 0–'+
+          (obj.patterns.length-1)+').';
+  }
+  var heard = 0;
+  for (var pi=0;pi<obj.patterns.length;pi++){
+    var pat = obj.patterns[pi];
+    if (!pat || typeof pat!=='object' || Array.isArray(pat))
+      return 'Pattern '+(pi+1)+' must be an object with "lead", "harmony", "bass" and "drums" arrays.';
+    for (var ci=0;ci<C.CHANNELS.length;ci++){
+      var ch = C.CHANNELS[ci], row = pat[ch.id];
+      if (!Array.isArray(row) || row.length!==32)
+        return 'Pattern '+(pi+1)+', "'+ch.id+'" must be an array of exactly 32 steps (got '+
+          (Array.isArray(row) ? row.length : 'no array')+').';
+      for (var si=0;si<32;si++){
+        var v = row[si];
+        if (v===null) continue;
+        if (ch.id==='drums'){
+          if (C.DRUM_TYPES.indexOf(v)<0)
+            return 'Pattern '+(pi+1)+', drums step '+(si+1)+' must be "kick", "snare", "hat" or null'+
+              ' (got '+JSON.stringify(v)+').';
+        } else if (!isInt(v) || v<ch.lo || v>ch.hi){
+          return 'Pattern '+(pi+1)+', '+ch.id+' step '+(si+1)+' must be null or a MIDI pitch from '+
+            ch.lo+' to '+ch.hi+' (got '+JSON.stringify(v)+').';
+        }
+        heard++;
+      }
+    }
+  }
+  if (!heard) return 'Every channel is empty — the song would be silent. Add some notes.';
+  return null;
+}
+
+var SOUND_EXAMPLE = {
+  app:'sound-machine', type:'sound', version:1, name:'Coin pickup',
+  stepMs:58, wobble:0, decay:0.5,
+  notes:[
+    {p:76,w:'square',v:6,fx:'none'}, {p:76,w:'square',v:6,fx:'none'},
+    {p:84,w:'square',v:6,fx:'none'}, {p:84,w:'square',v:5,fx:'none'},
+    {p:84,w:'square',v:4,fx:'fadeout'}, {p:84,w:'square',v:3,fx:'fadeout'}
+  ]
+};
+function row32(pairs){
+  var a=[]; for (var i=0;i<32;i++) a.push(null);
+  pairs.forEach(function(pr){ a[pr[0]] = pr[1]; });
+  return a;
+}
+function drumRow(){
+  return row32([[0,'kick'],[2,'hat'],[4,'snare'],[6,'hat'],[8,'kick'],[10,'hat'],
+    [12,'snare'],[14,'hat'],[16,'kick'],[18,'hat'],[20,'snare'],[22,'hat'],
+    [24,'kick'],[26,'hat'],[28,'snare'],[30,'hat']]);
+}
+var SONG_EXAMPLE = {
+  app:'sound-machine', type:'song', version:1, name:'Happy loop',
+  bpm:124, root:'C', scale:'major', order:[0,1,0,1],
+  patterns:[
+    { lead:row32([[0,72],[2,76],[4,79],[6,76],[8,81],[10,79],[12,76],[14,74],
+                  [16,72],[18,76],[20,79],[22,84],[24,81],[26,79],[28,76]]),
+      harmony:row32([[0,60],[2,64],[4,67],[6,64],[8,65],[10,69],[12,67],[14,64],
+                     [16,60],[18,64],[20,67],[22,72],[24,69],[26,67],[28,64]]),
+      bass:row32([[0,48],[4,55],[8,53],[12,55],[16,48],[20,55],[24,53],[28,55],[30,59]]),
+      drums:drumRow() },
+    { lead:row32([[0,79],[2,76],[4,74],[6,72],[8,74],[10,76],[12,79],[14,76],
+                  [16,77],[18,76],[20,74],[22,72],[24,74],[28,72]]),
+      harmony:row32([[0,67],[2,64],[4,62],[6,60],[8,62],[10,64],[12,67],[14,64],
+                     [16,65],[18,64],[20,62],[22,60],[24,62],[28,60]]),
+      bass:row32([[0,43],[4,48],[8,43],[12,48],[16,41],[20,48],[24,43],[28,48]]),
+      drums:drumRow() }
+  ]
+};
+var SOUND_RULES = [
+  'Schema — exactly these fields:',
+  '{',
+  '  "app": "sound-machine", "type": "sound", "version": 1,',
+  '  "name": "short name",        // becomes the export file name',
+  '  "stepMs": 58,                // milliseconds per step, 35-260 (smaller = faster)',
+  '  "wobble": 0,                 // 0-1, pitch wobble on every note (0 = off)',
+  '  "decay": 0.5,                // 0-1, how long notes ring (0 = tight, 0.5 = normal, 1 = long tail)',
+  '  "notes": [ ... ]             // 1-32 steps, played left to right',
+  '}',
+  'Each step in "notes" is either null (a rest) or a note object:',
+  '  {"p": 76, "w": "square", "v": 6, "fx": "none"}',
+  '  p  = MIDI pitch, integer 53-84 (60 = middle C, 72 = C above it)',
+  '  w  = waveform, one of: '+WAVE_ID_LIST.join(', '),
+  '  v  = volume, integer 1-7',
+  '  fx = effect, one of: '+FX_ID_LIST.join(', '),
+  '',
+  'Waveform character: square/pulse = classic chiptune beeps; triangle = soft and round;',
+  'saw/tilted = buzzy and aggressive; organ = mellow chords-ish tone; bell = bright ringing;',
+  'phaser = sweeping sci-fi; noise = hiss for whooshes, hits and explosions (pitch sets its brightness);',
+  'drum = low thump with a noise snap.',
+  'Effect meaning: slide = pitch glides in from the previous note (great for jumps and lasers);',
+  'drop = pitch falls away inside the step; vibrato = fast pitch wobble; fadein/fadeout = volume',
+  'swells up / dies away; arp = pitch hops up in chord steps inside the step; none = plain.',
+  '',
+  'Design rules:',
+  '- Total length is notes.length x stepMs. Most game SFX land between 0.1s and 1.5s.',
+  '- One waveform for the whole sound usually reads best; mix only on purpose (e.g. drum + noise for a boom).',
+  '- Shape it: pitch contour tells the story (up = jump/power-up, down = hurt/fall),',
+  '  volume usually starts strong (6-7) and tapers, and a fadeout on the last note avoids a click.',
+  '- Rests (null) are rhythm — a gap before the final note makes it land harder.'
+].join('\n');
+var SONG_RULES = [
+  'Schema — exactly these fields:',
+  '{',
+  '  "app": "sound-machine", "type": "song", "version": 1,',
+  '  "name": "short name",        // becomes the export file name',
+  '  "bpm": 124,                  // tempo, 60-180',
+  '  "root": "C",                 // one of: '+C.ROOT_NAMES.join(', '),
+  '  "scale": "major",            // one of: '+Object.keys(C.SCALES).join(', '),
+  '  "order": [0, 1, 0, 1],      // pattern indexes, played in order, then looping (1-32 entries)',
+  '  "patterns": [ ... ]          // 1-16 patterns; 2 is a good default',
+  '}',
+  'Each pattern has exactly four channels, each an array of exactly 32 steps',
+  '(2 bars of 16th notes; every 4 steps is 1 beat; step duration = 60/bpm/4 seconds):',
+  '  "lead":    MIDI pitch or null, range 57-86  (the tune)',
+  '  "harmony": MIDI pitch or null, range 50-79  (chords under the tune)',
+  '  "bass":    MIDI pitch or null, range 33-62  (low notes; 60 = middle C)',
+  '  "drums":   "kick", "snare", "hat" or null',
+  '',
+  'Design rules:',
+  '- Keep every pitch inside the chosen root + scale and it will sound musical.',
+  '  (major/minor/pentatonic are safest; chromatic only if asked.)',
+  '- Pattern 1 states the idea, pattern 2 answers it and resolves back home, so the loop feels endless.',
+  '- Drums: kick on beats (steps 0, 8, 16, 24), snare on 4, 12, 20, 28, hats in between.',
+  '  Vary only on purpose (half-time for chill, four-on-the-floor kick for racing/boss).',
+  '- Leave space: lead notes on every step gets tiring. Rests (null) are part of the tune.',
+  '- Bass follows the chord roots; harmony arpeggiates or pads the chord tones.',
+  '- Match tempo to mood: chill/spooky 70-90, menu/puzzle 95-115, happy/shop 115-135, boss/racing 145-175.'
+].join('\n');
+function aiSoundPrompt(){
+  return [
+    'Create a short game sound effect (SFX) for the Sound Machine app, which plays sounds from JSON data.',
+    'Reply with ONLY one JSON object — no explanation, no markdown, no code fences.',
+    '',
+    SOUND_RULES,
+    '',
+    'Example (format only — do not copy it, create a new sound):',
+    JSON.stringify(SOUND_EXAMPLE, null, 2),
+    '',
+    'Now create this sound: [DESCRIBE THE SOUND YOU WANT HERE — e.g. a springy jump for a platformer / a heavy metal door slam / a magical sparkle pickup]'
+  ].join('\n');
+}
+function aiSongPrompt(){
+  return [
+    'Compose a short chiptune music loop for a game, for the Sound Machine app, which plays songs from JSON data.',
+    'Reply with ONLY one JSON object — no explanation, no markdown, no code fences.',
+    '',
+    SONG_RULES,
+    '',
+    'Example (format only — do not copy it, compose a new song):',
+    JSON.stringify(SONG_EXAMPLE),
+    '',
+    'Now compose this song: [DESCRIBE THE MOOD HERE — e.g. happy platformer level / spooky cave / boss fight / calm shop menu]'
+  ].join('\n');
+}
+function aiSkillMarkdown(){
+  return [
+    '---',
+    'name: sound-machine',
+    'description: Create Sound Machine game sounds (SFX) and chiptune songs as JSON that import into the Sound Machine app. Use when asked to make, remix, or fix a game sound effect or music loop for Sound Machine.',
+    '---',
+    '',
+    '# Sound Machine — create sounds & songs as JSON',
+    '',
+    'Sound Machine is a game-audio tool. Sounds and songs are plain JSON data:',
+    'you write the JSON, the user imports it and hears it immediately.',
+    '',
+    '## Workflow',
+    '',
+    '1. Decide: a **sound** (one short SFX, up to 32 steps) or a **song** (a looping',
+    '   chiptune track built from 32-step patterns). Ask only if it is truly unclear.',
+    '2. Write one JSON object in exactly the schema below. Invent a fitting short `name`.',
+    '3. Validate before replying (checklist at the end). Fix anything out of range yourself.',
+    '4. Reply with **only the JSON object** — no explanation, no markdown, no code fences —',
+    '   unless the user asked you to save it as a `.json` file instead (name it after `name`,',
+    '   e.g. `coin-pickup.json`).',
+    '5. Tell the user (outside the JSON, only if the format allows a sentence around it —',
+    '   otherwise in the message before/after) how to import: open Sound Machine →',
+    '   **Export** tab → **Create with AI** → paste into **Paste sound JSON** or',
+    '   **Paste song JSON** → **Load**. It becomes the current sound/song and lands in',
+    '   History. A saved `.json` file imports via the **Load JSON** buttons in Export.',
+    '',
+    'Remixing: if the user gives you existing Sound Machine JSON, keep the same schema,',
+    'change only what they asked for, and return the full updated object.',
+    '',
+    '## Sound format (SFX)',
+    '',
+    SOUND_RULES,
+    '',
+    'Example:',
+    '',
+    '```json',
+    JSON.stringify(SOUND_EXAMPLE, null, 2),
+    '```',
+    '',
+    '## Song format (music loop)',
+    '',
+    SONG_RULES,
+    '',
+    'Example:',
+    '',
+    '```json',
+    JSON.stringify(SONG_EXAMPLE),
+    '```',
+    '',
+    '## Validation checklist (run before replying)',
+    '',
+    '- Output is a single JSON object with `"app": "sound-machine"`, the right `"type"`, `"version": 1`.',
+    '- Sound: 1–32 steps; every `p` an integer 53–84; every `w`/`fx` from the lists; `v` 1–7;',
+    '  `stepMs` 35–260; `wobble`/`decay` 0–1; at least one real note (not all rests).',
+    '- Song: every channel array exactly 32 steps; lead 57–86, harmony 50–79, bass 33–62;',
+    '  drums only `"kick"`/`"snare"`/`"hat"`/null; `bpm` 60–180; `root`/`scale` from the lists;',
+    '  every `order` index points at an existing pattern; all pitches inside root + scale.',
+    '- No trailing commas, no comments inside the JSON, no extra fields.'
+  ].join('\n')+'\n';
+}
+function setAiStatus(html, isError){
+  var el = $('aiStatus');
+  el.innerHTML = html;
+  el.classList.toggle('error', !!isError);
+}
+function copyAiText(text, okHtml){
+  function done(){ setAiStatus(okHtml); }
+  function blocked(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    ta.remove();
+    if (ok) done();
+    else setAiStatus('<b>Copy was blocked here.</b> Download the AI skill (.md) instead — it contains the same formats.', true);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done, blocked);
+  else blocked();
+}
+$('aiPromptSoundBtn').innerHTML = ICONS.sparkles+'<span>Copy AI prompt (sound)</span>';
+$('aiPromptSoundBtn').addEventListener('click', function(){
+  copyAiText(aiSoundPrompt(),
+    'Sound AI prompt copied — paste it into any AI chat, edit the last line, then paste its JSON answer into <b>Paste sound JSON</b>.');
+});
+$('aiPromptSongBtn').innerHTML = ICONS.sparkles+'<span>Copy AI prompt (song)</span>';
+$('aiPromptSongBtn').addEventListener('click', function(){
+  copyAiText(aiSongPrompt(),
+    'Song AI prompt copied — paste it into any AI chat, edit the last line, then paste its JSON answer into <b>Paste song JSON</b>.');
+});
+$('downloadSkillBtn').innerHTML = ICONS.fileText+'<span>Download AI skill (.md)</span>';
+$('downloadSkillBtn').addEventListener('click', function(){
+  download(new Blob([aiSkillMarkdown()], {type:'text/markdown'}), 'sound-machine-ai-skill.md');
+  setAiStatus('AI skill downloaded — give <b>sound-machine-ai-skill.md</b> to an AI agent and it can create sounds and songs you import here.');
+});
+$('pasteSoundLoadBtn').addEventListener('click', function(){
+  var text = $('pasteSoundJson').value.trim();
+  if (!text){
+    setAiStatus('Paste a sound JSON first — or tap <b>Copy AI prompt (sound)</b> to get one made.', true);
+    return;
+  }
+  try {
+    var obj = parseJsonLoose(text), err = validateSoundJson(obj);
+    if (err) throw new Error(err);
+    var s = C.deserialize(obj);
+    pushHistory(); activePreset = null;
+    loadSound(s, {play:true}); addTake();
+    var dom = C.dominantWave(s);
+    var msg = 'Loaded sound <b>'+esc(s.name)+'</b> — '+C.usedSteps(s)+' steps'+
+      (dom ? ' · '+esc(waveLabel(dom.wave)) : '')+
+      '. It is now the current sound and in History.';
+    setStatus(msg); setAiStatus(msg);
+  } catch(e) {
+    setAiStatus('<b>Could not load that sound.</b> '+esc(e.message || 'That is not valid sound JSON.'), true);
+  }
+});
+$('pasteLoadBtn').addEventListener('click', function(){
+  var text = $('pasteJson').value.trim();
+  if (!text){
+    setAiStatus('Paste a song JSON first — or tap <b>Copy AI prompt (song)</b> to get one made.', true);
+    return;
+  }
+  try {
+    var s = loadSongJsonText(text);
+    setAiStatus('Loaded song <b>'+esc(s.name)+'</b> — '+s.bpm+' BPM, '+s.patterns.length+
+      ' pattern'+(s.patterns.length>1?'s':'')+', order '+s.order.map(patternLetter).join(' › ')+
+      '. It is now the current song and in Song history.');
+  } catch(e) {
+    setAiStatus('<b>Could not load that song.</b> '+esc(e.message || 'That is not valid song JSON.'), true);
+  }
+});
+
+function syncMusicAll(){
+  songNameEl.value = song.name;
+  bpmEl.value = song.bpm; $('bpmOut').textContent = song.bpm+' BPM';
+  syncSongPresets(); syncScaleRow(); renderSongStrip(); renderPatternStrip();
+  renderChannelTabs(); syncMusicTool(); syncSongTransport(); syncKeepSongBtn();
+  resizeMusicCanvas(); musicDirty = true;
+}
+new ResizeObserver(resizeMusicCanvas).observe(musicGridEl);
+
 
 /* ---------- sync & init ---------- */
 function syncAll(){
