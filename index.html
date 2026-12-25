@@ -628,7 +628,7 @@
     *,*::before,*::after{transition:none!important;animation:none!important}
   }
 </style>
-</head>
+<!-- PWA --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sound"></head>
 <body>
 <header class="topbar">
   <div class="brand">
@@ -3952,5 +3952,5 @@ new ResizeObserver(resizeCanvas).observe(gridEl);
 resizeCanvas();
 })();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script></body>
 </html>
