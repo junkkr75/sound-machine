@@ -2353,7 +2353,7 @@ function renderKept(){
 function slug(name){
   return (name||'sound').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'sound';
 }
-function download(blob, filename){
+function download(blob, filename){window.trackApp&&trackApp("export",{file_type:(filename.split('.').pop()||'')});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=filename;
   document.body.appendChild(a); a.click(); a.remove();
@@ -3952,5 +3952,5 @@ new ResizeObserver(resizeCanvas).observe(gridEl);
 resizeCanvas();
 })();
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script></body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script><script src="/analytics.js" data-app="sound-machine" defer></script></body>
 </html>
